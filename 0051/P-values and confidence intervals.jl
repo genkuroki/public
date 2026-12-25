@@ -7,11 +7,11 @@
 #       extension: .jl
 #       format_name: hydrogen
 #       format_version: '1.3'
-#       jupytext_version: 1.10.3
+#       jupytext_version: 1.19.6
 #   kernelspec:
-#     display_name: Julia 1.11.1
+#     display_name: Julia
 #     language: julia
-#     name: julia-1.11
+#     name: julia
 # ---
 
 # %% [markdown]
@@ -229,7 +229,7 @@ plot!(xguide="value of parameter p")
 plot!(xtick=0:0.1:1, ytick=0:0.05:1)
 title!("data k=$k, n=$n")
 
-# %% tags=[]
+# %%
 posterior = Beta(1+k, 1+n-k)
 pval_bayes = pvalue_bayes_hdi(k, n, 0.5)
 ci_pval_bayes = credint_hdi(k, n, pval_bayes)
@@ -268,7 +268,7 @@ title!("data k=$k, n=$n")
 # %% [markdown]
 # ### 事後分布とP値関数はほぼ同じ使い方をできる.
 
-# %% tags=[]
+# %%
 plot(P, Q; size=(600, 800), layout=(2, 1))
 plot!(leftmargin=4Plots.mm)
 
