@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weyl の一様分布定理：基本理論・多様な証明・不一致度評価と現代的発展</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-color: #fcfcfa;
+      --text-color: #222222;
+      --accent-color: #1f4e79;
+      --border-color: #d6dce5;
+      --box-bg: #f4f7fa;
+      --proof-bg: #ffffff;
+      --example-bg: #f8f9f5;
+      --remark-bg: #fdfaf2;
+    }
+    body {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      line-height: 1.85;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.8rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      color: var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.35;
+    }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--accent-color);
+      border-left: 5px solid var(--accent-color);
+      padding-left: 0.8rem;
+      margin-top: 3rem;
+      margin-bottom: 1.2rem;
+    }
+    h3 {
+      font-size: 1.18rem;
+      color: #2c3e50;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    p {
+      margin: 0.9rem 0;
+      text-align: justify;
+    }
+    nav.toc {
+      background: var(--box-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.2rem 1.6rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+    nav.toc h2 {
+      font-size: 1.15rem;
+      border-left: none;
+      padding-left: 0;
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.4rem;
+    }
+    nav.toc li {
+      margin: 0.3rem 0;
+    }
+    a {
+      color: #1a569c;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .math-env {
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-color);
+      background-color: var(--box-bg);
+      padding: 1rem 1.3rem;
+      margin: 1.5rem 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .math-env.example {
+      background-color: var(--example-bg);
+      border-left-color: #2e7d32;
+    }
+    .math-env.remark {
+      background-color: var(--remark-bg);
+      border-left-color: #b26a00;
+    }
+    .env-title {
+      font-weight: bold;
+      color: var(--accent-color);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .math-env.example .env-title {
+      color: #2e7d32;
+    }
+    .math-env.remark .env-title {
+      color: #b26a00;
+    }
+    .proof {
+      background-color: var(--proof-bg);
+      border-left: 2px solid #b0bec5;
+      padding: 0.6rem 1.2rem;
+      margin: 1rem 0 1.8rem;
+    }
+    .proof-title {
+      font-weight: bold;
+      font-style: italic;
+      color: #37474f;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .qed {
+      text-align: right;
+      font-weight: bold;
+      margin-top: -0.5rem;
+    }
+    ol, ul {
+      padding-left: 1.6rem;
+    }
+    li {
+      margin: 0.45rem 0;
+    }
+    .references ol {
+      padding-left: 1.8rem;
+    }
+    .references li {
+      margin: 0.65rem 0;
+      line-height: 1.65;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border-color);
+      margin: 2.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Weyl の一様分布定理：基本理論・多様な証明・不一致度評価と現代的発展</h1>
+  <p>
+    <strong>Weyl の一様分布定理 (Weyl's equidistribution theorem)</strong> は、無理数 $\alpha$ の整数倍の小数部分 $(n\alpha \bmod 1)_{n=1}^{\infty}$ が区間 $[0, 1)$ 内に漸近的に一様に分布することを主張する、解析数論およびエルゴード理論における基本定理である [1]。本稿では、基本概念の定義から出発し、Fourier 解析による証明（Weyl の判定法）、Fourier 解析を用いない完全に初等的な証明、連分数展開を用いた収束速度（不一致度）の定量的評価、エルゴード理論（一意エルゴード性）からの別証明、さらには van der Corput の差分法による多項式への一般化、Koksma の不等式と準モンテカルロ法への応用、および現代的な発展までを self-contained に解説する。
+  </p>
+</header>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ul>
+    <li><a href="#sec1">1. 基本概念の定義と Riemann 可積分関数による特徴付け</a></li>
+    <li><a href="#sec2">2. 三角多項式による一様近似（Fejér の定理）</a></li>
+    <li><a href="#sec3">3. Weyl の判定法と Weyl の一様分布定理（Fourier 解析による証明）</a></li>
+    <li><a href="#sec4">4. 具体例（Benford の法則）と関連する注意</a></li>
+    <li><a href="#sec5">5. Fourier 解析を使わない初等的な別証明（鳩の巣原理と剰余類分割）</a></li>
+    <li><a href="#sec6">6. 連分数展開による収束速度（不一致度）の評価</a></li>
+    <li><a href="#sec7">7. エルゴード理論（一意エルゴード性）からの別証明</a></li>
+    <li><a href="#sec8">8. 多項式への発展：van der Corput の差分法と Weyl の多項式一様分布定理</a></li>
+    <li><a href="#sec9">9. 数値積分への応用：Koksma の不等式と準モンテカルロ法</a></li>
+    <li><a href="#sec10">10. 現代的な発展の鳥瞰</a></li>
+    <li><a href="#refs">参考文献</a></li>
+  </ul>
+</nav>
+
+<section id="sec1">
+  <h2>1. 基本概念の定義と Riemann 可積分関数による特徴付け</h2>
+
+  <div class="math-env">
+    <span class="env-title">定義 1（床関数と小数部分）</span>
+    <p>
+      実数 $x \in \mathbb{R}$ に対して、$x$ 以下の最大の整数を $\lfloor x \rfloor \in \mathbb{Z}$ と書き、これを $x$ の床関数 (floor function) と呼ぶ。また、
+    </p>
+    $$
+    \{x\} := x - \lfloor x \rfloor \in [0, 1)
+    $$
+    <p>
+      を $x$ の小数部分 (fractional part) と呼ぶ。
+    </p>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定義 2（法 $1$ での一様分布）</span>
+    <p>
+      実数列 $(x_n)_{n=1}^{\infty}$ が法 $1$ で一様分布する (equidistributed modulo $1$) とは、任意の $0 \le a < b \le 1$ に対して
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \#\{n \in \{1, 2, \dots, N\} \mid \{x_n\} \in [a, b)\} = b - a
+    $$
+    <p>
+      が成り立つことをいう。ここで、有限集合 $S$ に対して $\# S$ は $S$ の元の個数を表す。
+    </p>
+  </div>
+
+  <p>
+    法 $1$ での一様分布性は、区間 $[0, 1]$ 上の Riemann 可積分関数に対する平均値の収束によって特徴付けられる。なお、有界関数 $f : [0, 1] \to \mathbb{R}$ が $[0, 1]$ 上で Riemann 可積分であるとは、任意の $\varepsilon > 0$ に対して $[0, 1]$ の分割 $0 = t_0 < t_1 < \dots < t_m = 1$ が存在し、上 Darboux 和と下 Darboux 和の差が $\varepsilon$ 未満になることをいう。複素数値関数 $f : [0, 1] \to \mathbb{C}$ が Riemann 可積分であるとは、その実部 $\operatorname{Re} f$ と虚部 $\operatorname{Im} f$ がともに Riemann 可積分であることをいう。
+  </p>
+
+  <div class="math-env">
+    <span class="env-title">命題 3（Riemann 可積分関数による言い換え）</span>
+    <p>
+      実数列 $(x_n)_{n=1}^{\infty}$ が法 $1$ で一様分布するための必要十分条件は、任意の Riemann 可積分関数 $f : [0, 1] \to \mathbb{C}$ に対して
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) = \int_{0}^{1} f(x) \, dx
+    $$
+    <p>
+      が成り立つことである。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      （十分性）任意の $0 \le a < b \le 1$ に対して、指示関数 $\mathbf{1}_{[a, b)} : [0, 1] \to \mathbb{C}$ は不連続点を高々 $2$ 個しか持たない有界関数であるから $[0, 1]$ 上で Riemann 可積分であり、$\int_{0}^{1} \mathbf{1}_{[a, b)}(x) \, dx = b - a$ を満たす。したがって仮定より
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid \{x_n\} \in [a, b)\} = \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \mathbf{1}_{[a, b)}(\{x_n\}) = b - a
+    $$
+    <p>
+      が成り立つ。よって $(x_n)_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+    <p>
+      （必要性）$(x_n)_{n=1}^{\infty}$ が法 $1$ で一様分布すると仮定する。実部と虚部に分けることにより、$f : [0, 1] \to \mathbb{R}$ が実数値の Riemann 可積分関数である場合に示せば十分である。
+    </p>
+    <p>
+      まず、$0 = t_0 < t_1 < \dots < t_m = 1$ を $[0, 1]$ の分割とし、実数 $c_1, \dots, c_m \in \mathbb{R}$ に対して階段関数 $g : [0, 1] \to \mathbb{R}$ を
+    </p>
+    $$
+    g(x) := \sum_{j=1}^{m} c_j \mathbf{1}_{[t_{j-1}, t_j)}(x) \quad (x \in [0, 1))
+    $$
+    <p>
+      および $g(1) := c_m$ により定める。すべての $n \ge 1$ に対して $\{x_n\} \in [0, 1)$ であるから、和の線形性と一様分布の定義より
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} g(\{x_n\}) = \sum_{j=1}^{m} c_j \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \mathbf{1}_{[t_{j-1}, t_j)}(\{x_n\}) = \sum_{j=1}^{m} c_j (t_j - t_{j-1}) = \int_{0}^{1} g(x) \, dx
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      次に、任意の Riemann 可積分な実数値関数 $f : [0, 1] \to \mathbb{R}$ と任意の $\varepsilon > 0$ をとる。Riemann 可積分性の定義より、$[0, 1]$ の分割 $0 = t_0 < t_1 < \dots < t_m = 1$ が存在して、各 $j \in \{1, \dots, m\}$ に対する $m_j := \inf_{x \in [t_{j-1}, t_j]} f(x)$ および $M_j := \sup_{x \in [t_{j-1}, t_j]} f(x)$ が
+    </p>
+    $$
+    \sum_{j=1}^{m} (M_j - m_j)(t_j - t_{j-1}) < \varepsilon
+    $$
+    <p>
+      を満たす。ここで、$x \in [0, 1)$ に対して
+    </p>
+    $$
+    g(x) := \sum_{j=1}^{m} m_j \mathbf{1}_{[t_{j-1}, t_j)}(x), \qquad h(x) := \sum_{j=1}^{m} M_j \mathbf{1}_{[t_{j-1}, t_j)}(x)
+    $$
+    <p>
+      とし、$g(1) := m_m$、$h(1) := M_m$ と定める。すると、すべての $x \in [0, 1]$ に対して $g(x) \le f(x) \le h(x)$ が成り立ち、かつ
+    </p>
+    $$
+    \int_{0}^{1} h(x) \, dx - \int_{0}^{1} g(x) \, dx = \sum_{j=1}^{m} (M_j - m_j)(t_j - t_{j-1}) < \varepsilon
+    $$
+    <p>
+      が成り立つ。したがって、すべての $N \ge 1$ に対して
+    </p>
+    $$
+    \frac{1}{N} \sum_{n=1}^{N} g(\{x_n\}) \le \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) \le \frac{1}{N} \sum_{n=1}^{N} h(\{x_n\})
+    $$
+    <p>
+      が成り立つ。$N \to \infty$ として上極限および下極限をとると、階段関数に対する結果より
+    </p>
+    $$
+    \int_{0}^{1} g(x) \, dx \le \liminf_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) \le \limsup_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) \le \int_{0}^{1} h(x) \, dx
+    $$
+    <p>
+      を得る。さらに $\int_{0}^{1} g(x) \, dx \le \int_{0}^{1} f(x) \, dx \le \int_{0}^{1} h(x) \, dx$ であるから、
+    </p>
+    $$
+    \int_{0}^{1} f(x) \, dx - \varepsilon < \liminf_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) \le \limsup_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) < \int_{0}^{1} f(x) \, dx + \varepsilon
+    $$
+    <p>
+      が従う。$\varepsilon > 0$ は任意であるから、極限が存在して $\int_{0}^{1} f(x) \, dx$ に一致する。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+</section>
+
+<section id="sec2">
+  <h2>2. 三角多項式による一様近似（Fejér の定理）</h2>
+  <p>
+    Weyl の判定法を証明するための準備として、周期 $1$ の連続関数が三角多項式で一様近似できること（Fejér の定理）を証明する [3]。
+  </p>
+
+  <div class="math-env">
+    <span class="env-title">定義 4（周期的連続関数と三角多項式）</span>
+    <p>
+      周期 $1$ の連続関数 $f : \mathbb{R} \to \mathbb{C}$（すなわち、すべての $x \in \mathbb{R}$ に対して $f(x + 1) = f(x)$ を満たす連続関数）全体の集合を $C(\mathbb{R}/\mathbb{Z})$ と書く。また、非負整数 $M$ と複素数 $c_{-M}, \dots, c_M \in \mathbb{C}$ を用いて
+    </p>
+    $$
+    P(x) = \sum_{k=-M}^{M} c_k e^{2\pi i k x}
+    $$
+    <p>
+      の形で表される関数 $P \in C(\mathbb{R}/\mathbb{Z})$ を三角多項式 (trigonometric polynomial) と呼ぶ。
+    </p>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">補題 5（Fejér の定理）</span>
+    <p>
+      任意の $f \in C(\mathbb{R}/\mathbb{Z})$ と任意の $\varepsilon > 0$ に対して、三角多項式 $P$ が存在して、すべての $x \in \mathbb{R}$ に対して
+    </p>
+    $$
+    |f(x) - P(x)| < \varepsilon
+    $$
+    <p>
+      が成り立つ。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      非負整数 $m$ に対して、Dirichlet 核 $D_m(t)$ を
+    </p>
+    $$
+    D_m(t) := \sum_{k=-m}^{m} e^{2\pi i k t} \quad (t \in \mathbb{R})
+    $$
+    <p>
+      と定義し、正整数 $M$ に対して Fejér 核 $K_M(t)$ をその算術平均
+    </p>
+    $$
+    K_M(t) := \frac{1}{M} \sum_{m=0}^{M-1} D_m(t) \quad (t \in \mathbb{R})
+    $$
+    <p>
+      により定義する。
+    </p>
+    <p>
+      まず $K_M(t)$ の閉じた表示を求める。$t \in \mathbb{Z}$ のとき $D_m(t) = 2m + 1$ であるから、$K_M(t) = M \ge 0$ である。次に $t \in \mathbb{R} \smallsetminus \mathbb{Z}$ とする。このとき $e^{2\pi i t} \ne 1$ であるから、等比数列の和の公式より
+    </p>
+    $$
+    D_m(t) = e^{-2\pi i m t} \frac{1 - e^{2\pi i (2m+1) t}}{1 - e^{2\pi i t}} = \frac{e^{-\pi i (2m+1) t} - e^{\pi i (2m+1) t}}{e^{-\pi i t} - e^{\pi i t}} = \frac{\sin((2m+1)\pi t)}{\sin(\pi t)}
+    $$
+    <p>
+      を得る。ここで三角関数の積和公式 $2 \sin((2m+1)\pi t) \sin(\pi t) = \cos(2m\pi t) - \cos(2(m+1)\pi t)$ を用いると、$m = 0, \dots, M - 1$ について和をとることで望遠鏡和となり、
+    </p>
+    $$
+    2 \sin^2(\pi t) \sum_{m=0}^{M-1} D_m(t) = \sum_{m=0}^{M-1} \bigl(\cos(2m\pi t) - \cos(2(m+1)\pi t)\bigr) = 1 - \cos(2M\pi t) = 2 \sin^2(\pi M t)
+    $$
+    <p>
+      を得る。したがって、すべての $t \in \mathbb{R} \smallsetminus \mathbb{Z}$ に対して
+    </p>
+    $$
+    K_M(t) = \frac{1}{M} \left( \frac{\sin(\pi M t)}{\sin(\pi t)} \right)^2
+    $$
+    <p>
+      が成り立つ。この表示から、$K_M$ は次の $3$ つの性質を満たすことが直ちに分かる。
+    </p>
+    <ol>
+      <li>すべての $t \in \mathbb{R}$ に対して $K_M(t) \ge 0$ である。</li>
+      <li>
+        $\int_{-1/2}^{1/2} e^{2\pi i k t} \, dt$ は $k = 0$ のとき $1$、$k \ne 0$ のとき $0$ であるから、各 $m \ge 0$ に対して $\int_{-1/2}^{1/2} D_m(t) \, dt = 1$ となり、したがって
+        $$
+        \int_{-1/2}^{1/2} K_M(t) \, dt = 1
+        $$
+        が成り立つ。
+      </li>
+      <li>
+        任意の $0 < \delta < 1/2$ に対して、$\delta \le |t| \le 1/2$ の範囲では $|\sin(\pi t)| \ge \sin(\pi \delta) > 0$ であるから、
+        $$
+        0 \le K_M(t) \le \frac{1}{M \sin^2(\pi \delta)} \quad (\delta \le |t| \le 1/2)
+        $$
+        が成り立つ。
+      </li>
+    </ol>
+    <p>
+      さて、$f \in C(\mathbb{R}/\mathbb{Z})$ に対して、関数 $\sigma_M : \mathbb{R} \to \mathbb{C}$ を
+    </p>
+    $$
+    \sigma_M(x) := \int_{-1/2}^{1/2} f(x - t) K_M(t) \, dt
+    $$
+    <p>
+      と定義する。被積分関数は $t$ に関して周期 $1$ であるから、変数変換 $u = x - t$ を行うことで
+    </p>
+    $$
+    \sigma_M(x) = \int_{x - 1/2}^{x + 1/2} f(u) K_M(x - u) \, du = \int_{-1/2}^{1/2} f(u) K_M(x - u) \, du
+    $$
+    <p>
+      と書き換えられる。ここで $K_M(x - u) = \frac{1}{M} \sum_{m=0}^{M-1} \sum_{k=-m}^{m} e^{2\pi i k x} e^{-2\pi i k u}$ を代入して和と積分を交換すれば、$\sigma_M$ が三角多項式であることが分かる。
+    </p>
+    <p>
+      最後に、$\sigma_M$ が $f$ に一様収束することを示す。$f$ はコンパクト集合 $[0, 1]$ 上の連続関数であり、かつ周期 $1$ を持つため、$\mathbb{R}$ 上で有界かつ一様連続である。すなわち、$B := \sup_{x \in \mathbb{R}} |f(x)| < \infty$ とおくことができ、任意の $\varepsilon > 0$ に対してある $0 < \delta < 1/2$ が存在して、$|t| < \delta$ を満たすすべての $x, t \in \mathbb{R}$ に対して $|f(x - t) - f(x)| < \varepsilon / 2$ が成り立つ。
+    </p>
+    <p>
+      性質 1 と性質 2 を用いて、任意の $x \in \mathbb{R}$ に対して差を評価すると、
+    </p>
+    $$
+    |\sigma_M(x) - f(x)| = \left| \int_{-1/2}^{1/2} \bigl(f(x - t) - f(x)\bigr) K_M(t) \, dt \right| \le \int_{-1/2}^{1/2} |f(x - t) - f(x)| K_M(t) \, dt
+    $$
+    <p>
+      となる。積分領域を $|t| < \delta$ と $\delta \le |t| \le 1/2$ に分割し、性質 2 および性質 3 を用いると、
+    </p>
+    $$
+    \begin{aligned}
+    |\sigma_M(x) - f(x)| &\le \int_{|t| < \delta} \frac{\varepsilon}{2} K_M(t) \, dt + \int_{\delta \le |t| \le 1/2} 2B K_M(t) \, dt \\
+    &\le \frac{\varepsilon}{2} \int_{-1/2}^{1/2} K_M(t) \, dt + \frac{2B}{M \sin^2(\pi \delta)} \\
+    &= \frac{\varepsilon}{2} + \frac{2B}{M \sin^2(\pi \delta)}
+    \end{aligned}
+    $$
+    <p>
+      を得る。ここで $M$ を十分大きくとって $\frac{2B}{M \sin^2(\pi \delta)} < \frac{\varepsilon}{2}$ とすれば、すべての $x \in \mathbb{R}$ に対して $|\sigma_M(x) - f(x)| < \varepsilon$ が成り立つ。$P := \sigma_M$ とおけば求める三角多項式が得られる。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+</section>
+
+<section id="sec3">
+  <h2>3. Weyl の判定法と Weyl の一様分布定理（Fourier 解析による証明）</h2>
+
+  <div class="math-env">
+    <span class="env-title">定理 6（Weyl の判定法 / Weyl's criterion）</span>
+    <p>
+      実数列 $(x_n)_{n=1}^{\infty}$ が法 $1$ で一様分布するための必要十分条件は、任意の $0$ でない整数 $k \in \mathbb{Z} \smallsetminus \{0\}$ に対して
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k x_n} = 0
+    $$
+    <p>
+      が成り立つことである [1, 2]。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      （必要性）$(x_n)_{n=1}^{\infty}$ が法 $1$ で一様分布すると仮定する。任意の $k \in \mathbb{Z} \smallsetminus \{0\}$ に対して、関数 $f(x) := e^{2\pi i k x}$ は $[0, 1]$ 上で連続、したがって Riemann 可積分であり、すべての $n \ge 1$ に対して $e^{2\pi i k \{x_n\}} = e^{2\pi i k x_n}$ が成り立つ。よって命題 3 より
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k x_n} = \int_{0}^{1} e^{2\pi i k x} \, dx = \left[ \frac{e^{2\pi i k x}}{2\pi i k} \right]_{0}^{1} = 0
+    $$
+    <p>
+      を得る。
+    </p>
+    <p>
+      （十分性）任意の $k \in \mathbb{Z} \smallsetminus \{0\}$ に対して $\lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k x_n} = 0$ が成り立つと仮定する。
+    </p>
+    <p>
+      第 1 段階として、任意の三角多項式 $P(x) = \sum_{k=-M}^{M} c_k e^{2\pi i k x}$ を考える。$P(\{x_n\}) = P(x_n)$ であり、和の線形性と仮定より
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} P(\{x_n\}) = c_0 + \sum_{\substack{k=-M \\ k \ne 0}}^{M} c_k \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k x_n} = c_0 = \int_{0}^{1} P(x) \, dx
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      第 2 段階として、任意の $f \in C(\mathbb{R}/\mathbb{Z})$ と任意の $\varepsilon > 0$ をとる。補題 5 より、三角多項式 $P$ が存在して、すべての $x \in \mathbb{R}$ に対して $|f(x) - P(x)| < \varepsilon / 3$ が成り立つ。第 1 段階の結果より、ある $N_0 \ge 1$ が存在して、すべての $N \ge N_0$ に対して
+    </p>
+    $$
+    \left| \frac{1}{N} \sum_{n=1}^{N} P(\{x_n\}) - \int_{0}^{1} P(x) \, dx \right| < \frac{\varepsilon}{3}
+    $$
+    <p>
+      が成り立つ。したがって、すべての $N \ge N_0$ に対して三角不等式より
+    </p>
+    $$
+    \begin{aligned}
+    \left| \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) - \int_{0}^{1} f(x) \, dx \right| &\le \frac{1}{N} \sum_{n=1}^{N} |f(\{x_n\}) - P(\{x_n\})| + \left| \frac{1}{N} \sum_{n=1}^{N} P(\{x_n\}) - \int_{0}^{1} P(x) \, dx \right| \\
+    &\quad + \int_{0}^{1} |P(x) - f(x)| \, dx \\
+    &< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon
+    \end{aligned}
+    $$
+    <p>
+      を得る。ゆえに、すべての $f \in C(\mathbb{R}/\mathbb{Z})$ に対して $\lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) = \int_{0}^{1} f(x) \, dx$ が成り立つ。
+    </p>
+    <p>
+      第 3 段階として、任意の $0 \le a < b \le 1$ に対して定義 2 の条件が成り立つことを示す。$a = 0$ かつ $b = 1$ のときは、任意の $N \ge 1$ に対して $\frac{1}{N} \#\{1 \le n \le N \mid \{x_n\} \in [0, 1)\} = 1 = b - a$ であり自明である。
+    </p>
+    <p>
+      よって $b - a < 1$ とする。任意の $\varepsilon > 0$ をとる。$\delta := \min\left\{\frac{\varepsilon}{2}, \frac{b - a}{2}, \frac{1 - (b - a)}{2}\right\} > 0$ とおく。まず $a + \delta \le b - \delta$ であるから、$[a + \delta, b - \delta]$ 上で値 $1$ をとり、$[0, a]$ および $[b, 1]$ 上で値 $0$ をとり、$[a, a + \delta]$ および $[b - \delta, b]$ 上で線形に補間する連続関数 $g_0 : [0, 1] \to [0, 1]$ を定める。このとき $g_0(0) = g_0(1) = 0$ であるから、$g_0$ は周期 $1$ で $\mathbb{R}$ 上に連続に拡張でき、$g \in C(\mathbb{R}/\mathbb{Z})$ を得る。さらに、すべての $x \in [0, 1)$ に対して $g(x) \le \mathbf{1}_{[a, b)}(x)$ であり、
+    </p>
+    $$
+    \int_{0}^{1} g(x) \, dx = (b - a) - \delta \ge (b - a) - \frac{\varepsilon}{2}
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      次に、$[0, 1] \smallsetminus [a, b)$ の長さが $1 - (b - a) \ge 2\delta$ であることに注意する。各点 $x \in \mathbb{R}$ の $[a, b] + \mathbb{Z}$ からの距離 $d(x) := \inf_{y \in [a, b] + \mathbb{Z}} |x - y|$ を用いて、
+    </p>
+    $$
+    h(x) := \max\left\{0, 1 - \frac{d(x)}{\delta}\right\} \quad (x \in \mathbb{R})
+    $$
+    <p>
+      と定義する。$d(x)$ は周期 $1$ の連続関数であるから $h \in C(\mathbb{R}/\mathbb{Z})$ であり、すべての $x \in [0, 1)$ に対して $\mathbf{1}_{[a, b)}(x) \le h(x)$ が成り立つ。また $2\delta \le 1 - (b - a)$ より $[a, b]$ の外側の幅 $\delta$ の $2$ つの領域は互いに交わらない（端点のみ共有し得る）ため、
+    </p>
+    $$
+    \int_{0}^{1} h(x) \, dx = (b - a) + \delta \le (b - a) + \frac{\varepsilon}{2}
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      以上より、すべての $N \ge 1$ に対して
+    </p>
+    $$
+    \frac{1}{N} \sum_{n=1}^{N} g(\{x_n\}) \le \frac{1}{N} \#\{1 \le n \le N \mid \{x_n\} \in [a, b)\} \le \frac{1}{N} \sum_{n=1}^{N} h(\{x_n\})
+    $$
+    <p>
+      が成り立つ。第 2 段階の結果を $g, h \in C(\mathbb{R}/\mathbb{Z})$ に適用すると、
+    </p>
+    $$
+    (b - a) - \frac{\varepsilon}{2} \le \liminf_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid \{x_n\} \in [a, b)\} \le \limsup_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid \{x_n\} \in [a, b)\} \le (b - a) + \frac{\varepsilon}{2}
+    $$
+    <p>
+      を得る。$\varepsilon > 0$ は任意であるから、極限は $b - a$ に収束する。よって $(x_n)_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定理 7（Weyl の一様分布定理 / Weyl's equidistribution theorem）</span>
+    <p>
+      任意の無理数 $\alpha \in \mathbb{R} \smallsetminus \mathbb{Q}$ に対して、実数列 $(n \alpha)_{n=1}^{\infty}$ は法 $1$ で一様分布する [1, 3]。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      任意の $k \in \mathbb{Z} \smallsetminus \{0\}$ をとる。$\alpha$ は無理数であり $k \ne 0$ であるから、$k \alpha \notin \mathbb{Z}$ である。したがって $e^{2\pi i k \alpha} \ne 1$ である。
+    </p>
+    <p>
+      ゆえに、任意の正整数 $N$ に対して等比数列の和の公式を適用すると、
+    </p>
+    $$
+    \sum_{n=1}^{N} e^{2\pi i k n \alpha} = e^{2\pi i k \alpha} \frac{1 - e^{2\pi i k N \alpha}}{1 - e^{2\pi i k \alpha}}
+    $$
+    <p>
+      を得る。両辺の絶対値をとって三角不等式 $|1 - e^{2\pi i k N \alpha}| \le 1 + |e^{2\pi i k N \alpha}| = 2$ を用いると、
+    </p>
+    $$
+    \left| \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k n \alpha} \right| \le \frac{2}{N |1 - e^{2\pi i k \alpha}|}
+    $$
+    <p>
+      が成り立つ。$|1 - e^{2\pi i k \alpha}| > 0$ は $N$ によらない定数であるから、$N \to \infty$ のとき右辺は $0$ に収束する。よって
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k n \alpha} = 0
+    $$
+    <p>
+      がすべての $k \in \mathbb{Z} \smallsetminus \{0\}$ に対して成り立つ。したがって定理 6（Weyl の判定法）より、数列 $(n \alpha)_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+</section>
+
+<section id="sec4">
+  <h2>4. 具体例（Benford の法則）と関連する注意</h2>
+
+  <div class="math-env example">
+    <span class="env-title">例 8（$2^n$ の最上位桁の分布 / Benford の法則）</span>
+    <p>
+      正整数 $n$ に対して、$2^n$ を十進法で表したときの最上位桁が $d \in \{1, 2, \dots, 9\}$ となる $n$ の自然密度は $\log_{10}\left(1 + \frac{1}{d}\right)$ に等しい。すなわち、
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid 2^n \text{ の最上位桁が } d\} = \log_{10}\left(1 + \frac{1}{d}\right)
+    $$
+    <p>
+      が成り立つ。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      まず $\alpha := \log_{10} 2$ が無理数であることを示す。仮に $\log_{10} 2 = p / q$（$p, q$ は正整数）と表せるとすると、$2^q = 10^p = 2^p 5^p$ となる。$p \ge 1$ より右辺は $5$ で割り切れるが、左辺は $5$ で割り切れないため矛盾する。よって $\alpha = \log_{10} 2 \in \mathbb{R} \smallsetminus \mathbb{Q}$ である。
+    </p>
+    <p>
+      次に、$2^n$ の十進法表記における最上位桁が $d \in \{1, 2, \dots, 9\}$ であるための必要十分条件は、ある非負整数 $k$ が存在して
+    </p>
+    $$
+    d \cdot 10^k \le 2^n < (d + 1) \cdot 10^k
+    $$
+    <p>
+      が成り立つことである。底 $10$ の対数をとると、この条件は
+    </p>
+    $$
+    k + \log_{10} d \le n \log_{10} 2 < k + \log_{10}(d + 1)
+    $$
+    <p>
+      と同値である。$0 \le \log_{10} d < \log_{10}(d + 1) \le 1$ であるから、これは $k = \lfloor n \log_{10} 2 \rfloor$ かつ
+    </p>
+    $$
+    \{n \log_{10} 2\} \in [\log_{10} d, \log_{10}(d + 1))
+    $$
+    <p>
+      であることと完全に同値である。
+    </p>
+    <p>
+      $\alpha = \log_{10} 2$ は無理数であるから、定理 7 より数列 $(n \log_{10} 2)_{n=1}^{\infty}$ は法 $1$ で一様分布する。したがって定義 2 より
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid 2^n \text{ の最上位桁が } d\} = \log_{10}(d + 1) - \log_{10} d = \log_{10}\left(1 + \frac{1}{d}\right)
+    $$
+    <p>
+      を得る。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env remark">
+    <span class="env-title">注意 9（関連する定理と一般化）</span>
+    <ol>
+      <li><strong>Kronecker の稠密定理</strong>：定理 7 より、任意の無理数 $\alpha$ と任意の $0 \le a < b \le 1$ に対して $\{n \alpha\} \in [a, b)$ となる $n \ge 1$ が無数に存在する。特に集合 $\{\{n \alpha\} \mid n \ge 1\}$ は区間 $[0, 1]$ において稠密である。Weyl の一様分布定理は、この稠密性を量的な頻度（漸近密度）のレベルまで精密化したものといえる。</li>
+      <li><strong>多項式への一般化</strong>：Weyl は 1916 年の原論文 [1] において、実係数多項式 $P(x) = a_d x^d + \dots + a_1 x + a_0$（$d \ge 1$）に対して、$a_1, \dots, a_d$ のうち少なくとも $1$ つが無理数であれば、数列 $(P(n))_{n=1}^{\infty}$ が法 $1$ で一様分布することも証明している（詳細は第 8 節で扱う）。</li>
+      <li><strong>多次元およびコンパクト群への一般化</strong>：定理 7 は $d$ 次元トーラス $(\mathbb{R}/\mathbb{Z})^d$ にも自然に拡張される。すなわち、実数 $1, \alpha_1, \dots, \alpha_d$ が $\mathbb{Q}$ 上線形独立であれば、列 $(n\alpha_1, \dots, n\alpha_d)_{n=1}^{\infty}$ は $(\mathbb{R}/\mathbb{Z})^d$ 上の標準的な Haar 測度に関して一様分布する。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="sec5">
+  <h2>5. Fourier 解析を使わない初等的な別証明（鳩の巣原理と剰余類分割）</h2>
+  <p>
+    Fourier 解析（さらに複素数や三角関数、Riemann 積分すら）を一切用いず、<strong>Dirichlet の鳩の巣原理</strong>と<strong>整数の剰余類への分割</strong>のみに基づく完全に初等的な証明が存在する。無理数 $\alpha$ に対して $q\alpha$ が整数に極めて近くなる正整数 $q$ を見つけ出し、元の数列 $(n\alpha)_{n=1}^{\infty}$ を法 $q$ の剰余類ごとの $q$ 個の等差数列に分解することで、区間 $[a, b)$ に入る点の個数を直接数え上げることができる。
+  </p>
+
+  <div class="math-env">
+    <span class="env-title">補題 10（半開区間に含まれる整数の個数）</span>
+    <p>
+      任意の実数 $u < v$ に対して、半開区間 $[u, v)$ に含まれる整数の個数は次を満たす。
+    </p>
+    $$
+    (v - u) - 1 < \#([u, v) \cap \mathbb{Z}) < (v - u) + 1
+    $$
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      実数 $x$ に対して、$x$ 以上の最小の整数（天井関数）を $\lceil x \rceil \in \mathbb{Z}$ と書く。任意の整数 $m \in \mathbb{Z}$ に対して、$u \le m$ は $\lceil u \rceil \le m$ と同値であり、$m < v$ は $m \le \lceil v \rceil - 1$ と同値である。
+    </p>
+    <p>
+      $u < v$ より $\lceil u \rceil \le \lceil v \rceil$ であるから、$[u, v) \cap \mathbb{Z} = \{m \in \mathbb{Z} \mid \lceil u \rceil \le m \le \lceil v \rceil - 1\}$ であり、その元の個数は $\lceil v \rceil - \lceil u \rceil$ に等しい（$\lceil u \rceil = \lceil v \rceil$ のときは $\varnothing$ であり個数は $0$ である）。
+    </p>
+    <p>
+      ここで任意の実数 $x$ に対して $x \le \lceil x \rceil < x + 1$ が成り立つから、$u$ および $v$ に適用して
+    </p>
+    $$
+    (v - u) - 1 = v - (u + 1) < \lceil v \rceil - \lceil u \rceil < (v + 1) - u = (v - u) + 1
+    $$
+    <p>
+      を得る。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">補題 11（鳩の巣原理による微小ステップの存在）</span>
+    <p>
+      任意の無理数 $\alpha \in \mathbb{R} \smallsetminus \mathbb{Q}$ と任意の正整数 $M \ge 2$ に対して、ある $q \in \{1, 2, \dots, M\}$、$\sigma \in \{+1, -1\}$、および $\delta \in \left(0, \frac{1}{M}\right)$ が存在して
+    </p>
+    $$
+    q\alpha - \sigma\delta \in \mathbb{Z}
+    $$
+    <p>
+      が成り立つ。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      $M + 1$ 個の点 $\{0 \cdot \alpha\}, \{1 \cdot \alpha\}, \dots, \{M \cdot \alpha\} \in [0, 1)$ を考える。区間 $[0, 1)$ を $M$ 個の互いに素な半開区間
+    </p>
+    $$
+    \left[\frac{j}{M}, \frac{j + 1}{M}\right) \quad (j = 0, 1, \dots, M - 1)
+    $$
+    <p>
+      の和集合に分割する。鳩の巣原理より、ある $0 \le n_1 < n_2 \le M$ と $j \in \{0, 1, \dots, M - 1\}$ が存在して、$\{n_1 \alpha\}$ と $\{n_2 \alpha\}$ はともに $\left[\frac{j}{M}, \frac{j + 1}{M}\right)$ に属する。したがって
+    </p>
+    $$
+    |\{n_2 \alpha\} - \{n_1 \alpha\}| < \frac{1}{M}
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      ここで $q := n_2 - n_1 \in \{1, 2, \dots, M\}$ とおく。定義より
+    </p>
+    $$
+    q\alpha - (\{n_2 \alpha\} - \{n_1 \alpha\}) = \lfloor n_2 \alpha \rfloor - \lfloor n_1 \alpha \rfloor \in \mathbb{Z}
+    $$
+    <p>
+      である。仮に $\{n_2 \alpha\} = \{n_1 \alpha\}$ であるとすると $q\alpha \in \mathbb{Z}$ となり、$q \ge 1$ であるから $\alpha \in \mathbb{Q}$ となって $\alpha$ が無理数であることに矛盾する。よって $\{n_2 \alpha\} - \{n_1 \alpha\} \ne 0$ である。
+    </p>
+    <p>
+      そこで $\delta := |\{n_2 \alpha\} - \{n_1 \alpha\}| \in \left(0, \frac{1}{M}\right)$ とおき、$\{n_2 \alpha\} > \{n_1 \alpha\}$ のとき $\sigma := +1$、$\{n_2 \alpha\} < \{n_1 \alpha\}$ のとき $\sigma := -1$ と定めれば、$\{n_2 \alpha\} - \{n_1 \alpha\} = \sigma\delta$ となり $q\alpha - \sigma\delta \in \mathbb{Z}$ を得る。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">補題 12（微小ステップの等差数列の個数評価）</span>
+    <p>
+      実数 $x_0 \in \mathbb{R}$、$\delta \in (0, 1)$、$\sigma \in \{+1, -1\}$、$0 \le a < b \le 1$、および正整数 $K$ に対して、
+    </p>
+    $$
+    S(K; x_0, \sigma\delta, a, b) := \#\{m \in \{0, 1, \dots, K - 1\} \mid \{x_0 + m\sigma\delta\} \in [a, b)\}
+    $$
+    <p>
+      とおく。このとき次が成り立つ。
+    </p>
+    <ol>
+      <li>
+        すべての正整数 $K$ に対して、
+        $$
+        S(K; x_0, \sigma\delta, a, b) \le K(b - a) + K\delta + \frac{2(b - a)}{\delta} + 2
+        $$
+      </li>
+      <li>
+        $K\delta > 3$ を満たすすべての正整数 $K$ に対して、
+        $$
+        S(K; x_0, \sigma\delta, a, b) \ge K(b - a) - K\delta - \frac{3(b - a)}{\delta} + 3
+        $$
+      </li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      まず $\sigma = +1$ の場合を示す。任意の $m \in \{0, 1, \dots, K - 1\}$ に対して、$\{x_0 + m\delta\} \in [a, b)$ であるための必要十分条件は、ある整数 $j \in \mathbb{Z}$ が存在して $j + a \le x_0 + m\delta < j + b$ が成り立つことである。各 $j \in \mathbb{Z}$ に対して
+    </p>
+    $$
+    I_j := \{m \in \{0, 1, \dots, K - 1\} \mid j + a \le x_0 + m\delta < j + b\}
+    $$
+    <p>
+      とおくと、異なる $j$ に対して $I_j$ は互いに素であるから、$S(K; x_0, \delta, a, b) = \sum_{j \in \mathbb{Z}} \# I_j$ である。
+    </p>
+    <p>
+      ここで $j_1 := \lfloor x_0 \rfloor$ および $j_2 := \lfloor x_0 + (K - 1)\delta \rfloor$ とおく。任意の $m \in \{0, 1, \dots, K - 1\}$ に対して $j_1 \le x_0 \le x_0 + m\delta \le x_0 + (K - 1)\delta < j_2 + 1$ であるから、$I_j \ne \varnothing$ となるのは $j_1 \le j \le j_2$ の場合に限られる。よって
+    </p>
+    $$
+    S(K; x_0, \delta, a, b) = \sum_{j=j_1}^{j_2} \# I_j
+    $$
+    <p>
+      である。
+    </p>
+    <p>
+      まず 1（上界）を示す。各 $j \in \{j_1, \dots, j_2\}$ に対して、$I_j \subset \left[\frac{j + a - x_0}{\delta}, \frac{j + b - x_0}{\delta}\right) \cap \mathbb{Z}$ である。この半開区間の長さは $\frac{b - a}{\delta}$ であるから、補題 10 より $\# I_j \le \frac{b - a}{\delta} + 1$ が成り立つ。また、
+    </p>
+    $$
+    j_2 - j_1 = \lfloor x_0 + (K - 1)\delta \rfloor - \lfloor x_0 \rfloor \le \bigl(x_0 + (K - 1)\delta\bigr) - (x_0 - 1) = (K - 1)\delta + 1 \le K\delta + 1
+    $$
+    <p>
+      であるから、和の項数 $j_2 - j_1 + 1$ は $K\delta + 2$ 以下である。したがって
+    </p>
+    $$
+    S(K; x_0, \delta, a, b) \le (K\delta + 2)\left(\frac{b - a}{\delta} + 1\right) = K(b - a) + K\delta + \frac{2(b - a)}{\delta} + 2
+    $$
+    <p>
+      を得る。
+    </p>
+    <p>
+      次に 2（下界）を示す。$K\delta > 3$ と仮定する。$j_1 + 1 \le j \le j_2 - 1$ を満たす任意の整数 $j$ をとる。このとき $j + a \ge j_1 + 1 > x_0$ であり、かつ $b \le 1$ より $j + b \le j_2 \le x_0 + (K - 1)\delta$ である。ゆえに $j + a \le x_0 + m\delta < j + b$ を満たす任意の整数 $m \in \mathbb{Z}$ は $x_0 < x_0 + m\delta < x_0 + (K - 1)\delta$、すなわち $0 < m < K - 1$ を満たし、自動的に $m \in \{0, 1, \dots, K - 1\}$ に属する。したがって、すべての $j \in \{j_1 + 1, \dots, j_2 - 1\}$ に対して
+    </p>
+    $$
+    I_j = \left[\frac{j + a - x_0}{\delta}, \frac{j + b - x_0}{\delta}\right) \cap \mathbb{Z}
+    $$
+    <p>
+      が成り立ち、補題 10 より $\# I_j \ge \frac{b - a}{\delta} - 1$ を得る。
+    </p>
+    <p>
+      一方、$j_2 - j_1 = \lfloor x_0 + (K - 1)\delta \rfloor - \lfloor x_0 \rfloor > \bigl(x_0 + (K - 1)\delta - 1\bigr) - x_0 = K\delta - \delta - 1 > K\delta - 2$ であるから、$j_2 - j_1 - 1 > K\delta - 3 > 0$ である。ここで $\frac{b - a}{\delta} - 1 \ge 0$ のときは
+    </p>
+    $$
+    S(K; x_0, \delta, a, b) \ge \sum_{j=j_1+1}^{j_2-1} \# I_j \ge (j_2 - j_1 - 1)\left(\frac{b - a}{\delta} - 1\right) \ge (K\delta - 3)\left(\frac{b - a}{\delta} - 1\right)
+    $$
+    <p>
+      が成り立つ。また $\frac{b - a}{\delta} - 1 < 0$ のときは $K\delta - 3 > 0$ より右辺は負となるから、$S(K; x_0, \delta, a, b) \ge 0$ により同じ不等式が自明に成り立つ。右辺を展開して 2 を得る。
+    </p>
+    <p>
+      最後に $\sigma = -1$ の場合を示す。$x_0' := x_0 - (K - 1)\delta$ とおくと、写像 $m \mapsto m' := K - 1 - m$ は $\{0, 1, \dots, K - 1\}$ からそれ自身への全単射であり、$x_0 - m\delta = x_0' + m'\delta$ を満たす。ゆえに
+    </p>
+    $$
+    S(K; x_0, -\delta, a, b) = S(K; x_0', \delta, a, b)
+    $$
+    <p>
+      である。上で示した $\sigma = +1$ の評価は $x_0$ に依存しないため、$\sigma = -1$ の場合にも全く同じ不等式が成り立つ。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">定理 7（Weyl の一様分布定理）の初等的な別証明</span>
+    <p>
+      任意の $0 \le a < b \le 1$ と任意の $\varepsilon > 0$ をとる。$M > \frac{1}{\varepsilon}$ かつ $M \ge 2$ となる正整数 $M$ を選ぶ。補題 11 より、ある $q \in \{1, 2, \dots, M\}$、$\sigma \in \{+1, -1\}$、および $\delta \in \left(0, \frac{1}{M}\right) \subset (0, \varepsilon)$ が存在して $q\alpha - \sigma\delta \in \mathbb{Z}$ を満たす。
+    </p>
+    <p>
+      任意の正整数 $N$ に対して、$N$ を $q$ で割った商を $K \in \mathbb{Z}_{\ge 0}$、余りを $R \in \{0, 1, \dots, q - 1\}$ とおく（すなわち $N = K q + R$）。集合 $\{1, 2, \dots, K q\}$ は、各 $r \in \{1, 2, \dots, q\}$ に対する $K$ 個の元 $r + m q$（$m = 0, 1, \dots, K - 1$）の互いに素な和集合である。
+    </p>
+    <p>
+      ここで $q\alpha - \sigma\delta \in \mathbb{Z}$ であるから、すべての $r \in \{1, \dots, q\}$ と $m \in \{0, \dots, K - 1\}$ に対して $(r + m q)\alpha - (r\alpha + m\sigma\delta) = m(q\alpha - \sigma\delta) \in \mathbb{Z}$ であり、したがって $\{(r + m q)\alpha\} = \{r\alpha + m\sigma\delta\}$ が成り立つ。残りの元 $\{K q + 1, \dots, K q + R\}$ の個数は $R < q$ であるから、
+    </p>
+    $$
+    \sum_{r=1}^{q} S(K; r\alpha, \sigma\delta, a, b) \le \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} \le \sum_{r=1}^{q} S(K; r\alpha, \sigma\delta, a, b) + q
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      $N$ を十分大きくとって $K\delta > 3$ となるようにし、補題 12 を各 $r \in \{1, \dots, q\}$ に適用する。まず上界について、$K q \le N$ であることに注意して両辺を $N$ で割ると、
+    </p>
+    $$
+    \begin{aligned}
+    \frac{1}{N} \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} &\le \frac{q}{N} \left( K(b - a) + K\delta + \frac{2(b - a)}{\delta} + 2 \right) + \frac{q}{N} \\
+    &\le (b - a) + \delta + \frac{q}{N} \left( \frac{2(b - a)}{\delta} + 3 \right)
+    \end{aligned}
+    $$
+    <p>
+      を得る。$q$ および $\delta$ は $N$ に依存しない定数であるから、$N \to \infty$ として上極限をとると
+    </p>
+    $$
+    \limsup_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} \le (b - a) + \delta < (b - a) + \varepsilon
+    $$
+    <p>
+      が従う。
+    </p>
+    <p>
+      次に下界について、$K q = N - R > N - q$ および $K q \le N$ であることに注意して両辺を $N$ で割ると、
+    </p>
+    $$
+    \begin{aligned}
+    \frac{1}{N} \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} &\ge \frac{q}{N} \left( K(b - a) - K\delta - \frac{3(b - a)}{\delta} + 3 \right) \\
+    &\ge \left(1 - \frac{q}{N}\right)(b - a) - \delta - \frac{q}{N} \left( \frac{3(b - a)}{\delta} - 3 \right)
+    \end{aligned}
+    $$
+    <p>
+      を得る。$N \to \infty$ として下極限をとると
+    </p>
+    $$
+    \liminf_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} \ge (b - a) - \delta > (b - a) - \varepsilon
+    $$
+    <p>
+      が従う。
+    </p>
+    <p>
+      以上より、任意の $\varepsilon > 0$ に対して
+    </p>
+    $$
+    (b - a) - \varepsilon < \liminf_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} \le \limsup_{N \to \infty} \frac{1}{N} \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} < (b - a) + \varepsilon
+    $$
+    <p>
+      が成り立つから、極限が存在して $b - a$ に等しい。よって $(n\alpha)_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+</section>
+
+<section id="sec6">
+  <h2>6. 連分数展開による収束速度（不一致度）の評価</h2>
+  <p>
+    一様分布の収束の速さを定量的に測る指標が不一致度である [2]。
+  </p>
+
+  <div class="math-env">
+    <span class="env-title">定義 13（不一致度 / discrepancy）</span>
+    <p>
+      実数列 $\omega = (x_n)_{n=1}^{\infty}$ と正整数 $N$ に対して、
+    </p>
+    $$
+    D_N(\omega) := \sup_{0 \le a < b \le 1} \left| \frac{1}{N} \#\{n \in \{1, 2, \dots, N\} \mid \{x_n\} \in [a, b)\} - (b - a) \right|
+    $$
+    <p>
+      を $\omega$ の $N$ 次不一致度 (discrepancy) と呼ぶ。
+    </p>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">補題 14（既約分数近似による $q$ 項の不一致度評価）</span>
+    <p>
+      実数 $\alpha$ と整数 $p, q$（$q \ge 1$）が $\gcd(p, q) = 1$ および
+    </p>
+    $$
+    \left| \alpha - \frac{p}{q} \right| < \frac{1}{q^2}
+    $$
+    <p>
+      を満たすとする。このとき、任意の実数 $x_0 \in \mathbb{R}$ と任意の $0 \le a < b \le 1$ に対して、
+    </p>
+    $$
+    \left| \#\{n \in \{0, 1, \dots, q - 1\} \mid \{x_0 + n\alpha\} \in [a, b)\} - q(b - a) \right| \le 2
+    $$
+    <p>
+      が成り立つ。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      $q = 1$ のときは $\#\{0\} \in \{0, 1\}$ かつ $0 < b - a \le 1$ であるから、左辺は $1$ 以下であり主張は自明である。以下 $q \ge 2$ とする。
+    </p>
+    <p>
+      仮定より、$\theta := q^2 \left(\alpha - \frac{p}{q}\right)$ とおくと $|\theta| < 1$ かつ $\alpha = \frac{p}{q} + \frac{\theta}{q^2}$ である。また $\gamma := \{q x_0\} \in [0, 1)$ とおく。任意の $n \in \{0, 1, \dots, q - 1\}$ に対して、
+    </p>
+    $$
+    x_0 + n\frac{p}{q} = \frac{\lfloor q x_0 \rfloor + np + \gamma}{q}
+    $$
+    <p>
+      である。$\gcd(p, q) = 1$ であるから、$n$ が $\{0, 1, \dots, q - 1\}$ を動くとき、$\lfloor q x_0 \rfloor + np$ を $q$ で割った余り $j$ は $\{0, 1, \dots, q - 1\}$ を重複なく $1$ 回ずつ動く。すなわち、各 $j \in \{0, 1, \dots, q - 1\}$ に対して一意的な $n_j \in \{0, 1, \dots, q - 1\}$ が存在して
+    </p>
+    $$
+    \left\{ x_0 + n_j \frac{p}{q} \right\} = \frac{j + \gamma}{q}
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      ここで $\mathbb{T} := \mathbb{R}/\mathbb{Z}$ を円周とし、自然な射影 $\pi : \mathbb{R} \to \mathbb{T}$ を考える。各 $j \in \{0, 1, \dots, q - 1\}$ に対して $z_j := \pi(x_0 + n_j \alpha)$ とおくと、$x_0 + n_j \alpha = x_0 + n_j \frac{p}{q} + \frac{n_j \theta}{q^2}$ であり、$0 \le n_j < q$ より $\left| \frac{n_j \theta}{q^2} \right| < \frac{1}{q}$ である。
+    </p>
+    <p>
+      $\theta \ge 0$ のときは $0 \le \frac{n_j \theta}{q^2} < \frac{1}{q}$ であるから、$I_j := \pi\left(\left[\frac{j + \gamma}{q}, \frac{j + \gamma + 1}{q}\right)\right)$ と定めると $z_j \in I_j$ である。一方 $\theta < 0$ のときは $-\frac{1}{q} < \frac{n_j \theta}{q^2} \le 0$ であるから、$I_j := \pi\left(\left(\frac{j + \gamma - 1}{q}, \frac{j + \gamma}{q}\right]\right)$ と定めると $z_j \in I_j$ である。いずれの場合も、$I_0, I_1, \dots, I_{q-1}$ は長さ $\frac{1}{q}$ の互いに素な $\mathbb{T}$ 上の区間であり、$\mathbb{T} = \bigsqcup_{j=0}^{q-1} I_j$ であって、各 $I_j$ はちょうど $1$ 個の点 $z_j$ を含む。
+    </p>
+    <p>
+      さて、$A := \pi([a, b)) \subset \mathbb{T}$ とおく。$a = 0$ かつ $b = 1$ のときは左辺が $0$ となり自明であるから、$b - a < 1$ とする。
+    </p>
+    $$
+    m_{\mathrm{in}} := \#\{j \mid I_j \subset A\}, \qquad m_{\mathrm{int}} := \#\{j \mid I_j \cap A \ne \varnothing\}
+    $$
+    <p>
+      とおく。各 $I_j$ はちょうど $1$ 個の点 $z_j$ を含むから、
+    </p>
+    $$
+    m_{\mathrm{in}} \le \#\{0 \le n < q \mid \{x_0 + n\alpha\} \in [a, b)\} \le m_{\mathrm{int}}
+    $$
+    <p>
+      が成り立つ。また、$\bigsqcup_{I_j \subset A} I_j \subset A \subset \bigsqcup_{I_j \cap A \ne \varnothing} I_j$ の長さを比較することにより、
+    </p>
+    $$
+    \frac{m_{\mathrm{in}}}{q} \le b - a \le \frac{m_{\mathrm{int}}}{q}
+    $$
+    <p>
+      を得る。
+    </p>
+    <p>
+      ここで $\mathcal{B} := \{j \mid I_j \cap A \ne \varnothing \text{ かつ } I_j \not\subset A\}$ とおくと、$\#\mathcal{B} = m_{\mathrm{int}} - m_{\mathrm{in}}$ である。任意の $j \in \mathcal{B}$ に対して、$\pi(a) \in I_j$ または $\pi(b) \in I_j$ が成り立つことを示す。仮に $\pi(a) \notin I_j$ かつ $\pi(b) \notin I_j$ とすると、$I_j$ は $\mathbb{T} \smallsetminus \{\pi(a), \pi(b)\}$ の連結部分集合である。$\mathbb{T} \smallsetminus \{\pi(a), \pi(b)\}$ は $2$ つの開区間 $\pi((a, b))$ と $\pi((b, a + 1))$ の非交和であるから、$I_j$ はそのいずれかに含まれる。$I_j \subset \pi((a, b)) \subset A$ ならば $j \notin \mathcal{B}$ であり、$I_j \subset \pi((b, a + 1)) \subset \mathbb{T} \smallsetminus A$ ならば $I_j \cap A = \varnothing$ となり、いずれも矛盾する。
+    </p>
+    <p>
+      したがってすべての $j \in \mathcal{B}$ は $\pi(a) \in I_j$ または $\pi(b) \in I_j$ を満たす。$I_0, \dots, I_{q-1}$ は互いに素であるから、$\pi(a)$ を含む $I_j$ は高々 $1$ 個、$\pi(b)$ を含む $I_j$ も高々 $1$ 個であり、$m_{\mathrm{int}} - m_{\mathrm{in}} = \#\mathcal{B} \le 2$ を得る。よって
+    </p>
+    $$
+    q(b - a) - 2 \le m_{\mathrm{int}} - 2 \le m_{\mathrm{in}} \le \#\{0 \le n < q \mid \{x_0 + n\alpha\} \in [a, b)\} \le m_{\mathrm{int}} \le m_{\mathrm{in}} + 2 \le q(b - a) + 2
+    $$
+    <p>
+      が従う。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定義 15（連分数展開と近似分数）</span>
+    <p>
+      無理数 $\alpha \in \mathbb{R} \smallsetminus \mathbb{Q}$ に対して、整数列 $(a_k)_{k=0}^{\infty}$ と実数列 $(\alpha_k)_{k=0}^{\infty}$ を次のように帰納的に定める。まず $a_0 := \lfloor \alpha \rfloor$、$\alpha_0 := \alpha - a_0 \in (0, 1)$ とし、$k \ge 1$ に対して
+    </p>
+    $$
+    a_k := \left\lfloor \frac{1}{\alpha_{k-1}} \right\rfloor \ge 1, \qquad \alpha_k := \frac{1}{\alpha_{k-1}} - a_k \in (0, 1)
+    $$
+    <p>
+      とおく（$\alpha \notin \mathbb{Q}$ より各 $\alpha_k$ は無理数であり、$0$ にならない）。$a_k$ を $\alpha$ の第 $k$ 部分商 (partial quotient) と呼ぶ。さらに整数列 $(p_k)_{k=-1}^{\infty}$ および $(q_k)_{k=-1}^{\infty}$ を
+    </p>
+    $$
+    p_{-1} := 1, \quad p_0 := a_0, \quad q_{-1} := 0, \quad q_0 := 1
+    $$
+    <p>
+      および $k \ge 1$ に対して
+    </p>
+    $$
+    p_k := a_k p_{k-1} + p_{k-2}, \qquad q_k := a_k q_{k-1} + q_{k-2}
+    $$
+    <p>
+      により定め、$\frac{p_k}{q_k}$ を $\alpha$ の第 $k$ 近似分数 (convergent) と呼ぶ。
+    </p>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">補題 16（近似分数の基本性質）</span>
+    <p>
+      無理数 $\alpha$ の近似分数 $\frac{p_k}{q_k}$ に対して、すべての $k \ge 0$ で次が成り立つ。
+    </p>
+    <ol>
+      <li>$p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$ であり、特に $\gcd(p_k, q_k) = 1$ である。</li>
+      <li>$\alpha = \frac{p_k + \alpha_k p_{k-1}}{q_k + \alpha_k q_{k-1}}$ が成り立つ。</li>
+      <li>$\left| \alpha - \frac{p_k}{q_k} \right| < \frac{1}{q_k q_{k+1}} \le \frac{1}{q_k^2}$ が成り立つ。</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      1 は $k$ に関する帰納法で示す。$k = 0$ のとき $p_0 q_{-1} - p_{-1} q_0 = a_0 \cdot 0 - 1 \cdot 1 = -1 = (-1)^{-1}$ である。$k - 1$ で成り立つと仮定すると、
+    </p>
+    $$
+    p_k q_{k-1} - p_{k-1} q_k = (a_k p_{k-1} + p_{k-2}) q_{k-1} - p_{k-1} (a_k q_{k-1} + q_{k-2}) = -(p_{k-1} q_{k-2} - p_{k-2} q_{k-1}) = (-1)^{k-1}
+    $$
+    <p>
+      となる。また $p_k q_{k-1} - p_{k-1} q_k = \pm 1$ より $\gcd(p_k, q_k) = 1$ である。
+    </p>
+    <p>
+      2 も $k$ に関する帰納法で示す。$k = 0$ のとき $\frac{p_0 + \alpha_0 p_{-1}}{q_0 + \alpha_0 q_{-1}} = \frac{a_0 + \alpha_0}{1} = \alpha$ である。$k - 1$ で成り立つと仮定すると、$\alpha_{k-1} = \frac{1}{a_k + \alpha_k}$ より
+    </p>
+    $$
+    \alpha = \frac{p_{k-1} + \frac{1}{a_k + \alpha_k} p_{k-2}}{q_{k-1} + \frac{1}{a_k + \alpha_k} q_{k-2}} = \frac{(a_k p_{k-1} + p_{k-2}) + \alpha_k p_{k-1}}{(a_k q_{k-1} + q_{k-2}) + \alpha_k q_{k-1}} = \frac{p_k + \alpha_k p_{k-1}}{q_k + \alpha_k q_{k-1}}
+    $$
+    <p>
+      を得る。
+    </p>
+    <p>
+      3 を示す。1 と 2 より、
+    </p>
+    $$
+    \alpha - \frac{p_k}{q_k} = \frac{p_k + \alpha_k p_{k-1}}{q_k + \alpha_k q_{k-1}} - \frac{p_k}{q_k} = \frac{\alpha_k (p_{k-1} q_k - p_k q_{k-1})}{q_k (q_k + \alpha_k q_{k-1})} = \frac{(-1)^k \alpha_k}{q_k (q_k + \alpha_k q_{k-1})}
+    $$
+    <p>
+      である。ここで $\frac{1}{\alpha_k} = a_{k+1} + \alpha_{k+1} > a_{k+1}$ であるから、$q_k + \alpha_k q_{k-1} = \alpha_k \left(\frac{q_k}{\alpha_k} + q_{k-1}\right) > \alpha_k (a_{k+1} q_k + q_{k-1}) = \alpha_k q_{k+1}$ が成り立つ。したがって
+    </p>
+    $$
+    \left| \alpha - \frac{p_k}{q_k} \right| = \frac{\alpha_k}{q_k (q_k + \alpha_k q_{k-1})} < \frac{1}{q_k q_{k+1}} \le \frac{1}{q_k^2}
+    $$
+    <p>
+      を得る（$q_{k+1} = a_{k+1} q_k + q_{k-1} \ge q_k$ を用いた）。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定理 17（Ostrowski 展開による不一致度の上界）</span>
+    <p>
+      無理数 $\alpha \in \mathbb{R} \smallsetminus \mathbb{Q}$ の部分商を $(a_k)_{k=0}^{\infty}$、近似分数の分母を $(q_k)_{k=0}^{\infty}$ とする。任意の正整数 $N$ に対して、$q_m \le N < q_{m+1}$ を満たす最大の整数 $m \ge 0$ をとると、数列 $\omega_\alpha = (n\alpha)_{n=1}^{\infty}$ の不一致度は
+    </p>
+    $$
+    D_N(\omega_\alpha) \le \frac{2}{N} \sum_{k=0}^{m} a_{k+1}
+    $$
+    <p>
+      を満たす。特に、ある定数 $A \ge 1$ が存在してすべての $k \ge 1$ に対して $a_k \le A$ が成り立つならば、すべての $N \ge 2$ に対して
+    </p>
+    $$
+    D_N(\omega_\alpha) \le \frac{2 A}{N} \left( \frac{\log N}{\log \phi} + 2 \right) = O\left( \frac{\log N}{N} \right)
+    $$
+    <p>
+      が成り立つ。ここで $\phi := \frac{1 + \sqrt{5}}{2}$ である [2]。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      $q_0 = 1$、$q_1 = a_1 \ge 1$、$q_{k+1} = a_{k+1} q_k + q_{k-1} > q_k$（$k \ge 1$）であるから、$(q_k)_{k=1}^{\infty}$ は狭義単調増加して無限大に発散する。よって任意の正整数 $N$ に対して $q_m \le N < q_{m+1}$ を満たす最大の $m \ge 0$ が一意に存在する。
+    </p>
+    <p>
+      貪欲法（Ostrowski 展開）により $N$ を分解する。$r_m := N$ とおき、$k = m, m - 1, \dots, 0$ の順に
+    </p>
+    $$
+    c_k := \left\lfloor \frac{r_k}{q_k} \right\rfloor, \qquad r_{k-1} := r_k - c_k q_k
+    $$
+    <p>
+      と定める。各段階で $0 \le r_{k-1} < q_k$ であり、$q_0 = 1$ より $r_{-1} = 0$ であるから、
+    </p>
+    $$
+    N = \sum_{k=0}^{m} c_k q_k
+    $$
+    <p>
+      が成り立つ。また、すべての $k \in \{0, \dots, m\}$ で $r_k < q_{k+1} = a_{k+1} q_k + q_{k-1} < (a_{k+1} + 1) q_k$ であるから、$0 \le c_k \le a_{k+1}$ を得る。
+    </p>
+    <p>
+      この分解に従い、集合 $\{1, 2, \dots, N\}$ を、各 $k \in \{0, \dots, m\}$ ごとに長さ $q_k$ の連続する整数ブロック $c_k$ 個からなる計 $\sum_{k=0}^{m} c_k$ 個の互いに素なブロックに分割する。各ブロックは $\{n_0, n_0 + 1, \dots, n_0 + q_k - 1\}$ の形をしており、補題 16 より $\gcd(p_k, q_k) = 1$ かつ $\left| \alpha - \frac{p_k}{q_k} \right| < \frac{1}{q_k^2}$ であるから、補題 14（$x_0 = n_0 \alpha$）により、任意の $0 \le a < b \le 1$ に対してそのブロック内の誤差は $2$ 以下である。
+    </p>
+    <p>
+      すべてのブロックについて和をとり三角不等式を適用すると、
+    </p>
+    $$
+    \left| \#\{1 \le n \le N \mid \{n\alpha\} \in [a, b)\} - N(b - a) \right| \le 2 \sum_{k=0}^{m} c_k \le 2 \sum_{k=0}^{m} a_{k+1}
+    $$
+    <p>
+      を得る。両辺を $N$ で割り $0 \le a < b \le 1$ について上限をとることで第 1 の不等式が従う。
+    </p>
+    <p>
+      次に、すべての $k \ge 1$ に対して $a_k \le A$ が成り立つと仮定する。$q_0 = 1$、$q_1 \ge 1$、$q_k \ge q_{k-1} + q_{k-2}$（$k \ge 2$）であるから、帰納法によりすべての $k \ge 1$ に対して $q_k \ge \phi^{k-1}$ が成り立つ（実際、$k = 1$ で $q_1 \ge 1 = \phi^0$、$k = 2$ で $q_2 = a_2 q_1 + 1 \ge 2 > \phi^1$ であり、$\phi^2 = \phi + 1$ より $q_k \ge \phi^{k-2} + \phi^{k-3} = \phi^{k-1}$）。
+    </p>
+    <p>
+      $N \ge q_m$ より、$m \ge 1$ のとき $N \ge \phi^{m-1}$ すなわち $m - 1 \le \frac{\log N}{\log \phi}$ である（$m = 0$ のときも $N \ge 2$ より自明に成り立つ）。よって $m + 1 \le \frac{\log N}{\log \phi} + 2$ であり、
+    </p>
+    $$
+    D_N(\omega_\alpha) \le \frac{2}{N} \sum_{k=0}^{m} A = \frac{2A(m + 1)}{N} \le \frac{2A}{N} \left( \frac{\log N}{\log \phi} + 2 \right)
+    $$
+    <p>
+      を得る。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env example">
+    <span class="env-title">例 18（黄金比 $\phi = \frac{1 + \sqrt{5}}{2}$ の不一致度）</span>
+    <p>
+      黄金比 $\phi$ は $\phi = 1 + \frac{1}{\phi}$ を満たすから、その連分数展開の部分商はすべての $k \ge 0$ に対して $a_k = 1$ である。したがって定理 17 より $A = 1$ として $D_N(\omega_\phi) = O\left(\frac{\log N}{N}\right)$ が成り立つ。なお、W. M. Schmidt の定理（1972 年）[4] により、いかなる実数列 $\omega$ に対しても定数 $c > 0$ が存在して無数の $N$ に対して $D_N(\omega) \ge c \frac{\log N}{N}$ が成り立つことが知られており、黄金比は不一致度のオーダーの意味で最良の収束速度を達成する。
+    </p>
+  </div>
+</section>
+
+<section id="sec7">
+  <h2>7. エルゴード理論（一意エルゴード性）からの別証明</h2>
+  <p>
+    Weyl の一様分布定理を力学系の観点から捉えると、円周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 上の無理数回転 $T_\alpha(x) := x + \alpha \pmod 1$ における時間平均と空間平均の一致として理解できる。
+  </p>
+
+  <div class="math-env">
+    <span class="env-title">定義 19（$T$ 不変測度と一意エルゴード性）</span>
+    <p>
+      $X$ をコンパクト距離空間、$T : X \to X$ を連続写像とする。$X$ 上の Borel 確率測度全体の集合を $\mathcal{P}(X)$ と書く。$\mu \in \mathcal{P}(X)$ が $T$ 不変 (invariant) であるとは、任意の Borel 集合 $B \subset X$ に対して $\mu(T^{-1}(B)) = \mu(B)$ が成り立つことをいう。Riesz の表現定理より、これはすべての連続関数 $f \in C(X)$ に対して
+    </p>
+    $$
+    \int_X (f \circ T) \, d\mu = \int_X f \, d\mu
+    $$
+    <p>
+      が成り立つことと同値である。$T$ 不変な Borel 確率測度がただ $1$ つしか存在しないとき、力学系 $(X, T)$ は一意エルゴード的 (uniquely ergodic) であるという。
+    </p>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定理 20（一意エルゴード系における Birkhoff 平均の一様収束）</span>
+    <p>
+      コンパクト距離空間 $X$ 上の連続写像 $T : X \to X$ が一意エルゴード的であり、唯一の $T$ 不変 Borel 確率測度を $\mu$ とする。このとき、任意の連続関数 $f \in C(X)$ に対して、
+    </p>
+    $$
+    \lim_{N \to \infty} \sup_{x \in X} \left| \frac{1}{N} \sum_{n=0}^{N-1} f(T^n x) - \int_X f \, d\mu \right| = 0
+    $$
+    <p>
+      が成り立つ。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      背理法による。主張が成り立たないと仮定すると、ある $f \in C(X)$、$\varepsilon > 0$、狭義単調増加する正整数列 $(N_j)_{j=1}^{\infty}$、および点列 $(x_j)_{j=1}^{\infty} \subset X$ が存在して、すべての $j \ge 1$ に対して
+    </p>
+    $$
+    \left| \frac{1}{N_j} \sum_{n=0}^{N_j - 1} f(T^n x_j) - \int_X f \, d\mu \right| \ge \varepsilon
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      各 $j \ge 1$ に対して、Dirac 測度 $\delta_y$ の平均として経験測度 $\nu_j \in \mathcal{P}(X)$ を
+    </p>
+    $$
+    \nu_j := \frac{1}{N_j} \sum_{n=0}^{N_j - 1} \delta_{T^n x_j}
+    $$
+    <p>
+      と定義する。任意の $g \in C(X)$ に対して $\int_X g \, d\nu_j = \frac{1}{N_j} \sum_{n=0}^{N_j - 1} g(T^n x_j)$ である。
+    </p>
+    <p>
+      $X$ はコンパクト距離空間であるから、Banach 空間 $C(X)$ は可分である。したがって Riesz の表現定理と Banach–Alaoglu の定理により、$\mathcal{P}(X)$ は弱 $*$ 位相に関して点列コンパクトである。ゆえに $(\nu_j)_{j=1}^{\infty}$ の部分列 $(\nu_{j_k})_{k=1}^{\infty}$ とある $\nu \in \mathcal{P}(X)$ が存在して、すべての $g \in C(X)$ に対して
+    </p>
+    $$
+    \lim_{k \to \infty} \int_X g \, d\nu_{j_k} = \int_X g \, d\nu
+    $$
+    <p>
+      が成り立つ。
+    </p>
+    <p>
+      ここで $\nu$ が $T$ 不変であることを示す。任意の $g \in C(X)$ に対して $\|g\|_\infty := \sup_{x \in X} |g(x)|$ とおくと、望遠鏡和により
+    </p>
+    $$
+    \left| \int_X (g \circ T) \, d\nu_{j_k} - \int_X g \, d\nu_{j_k} \right| = \frac{1}{N_{j_k}} \left| g(T^{N_{j_k}} x_{j_k}) - g(x_{j_k}) \right| \le \frac{2 \|g\|_\infty}{N_{j_k}}
+    $$
+    <p>
+      が成り立つ。$k \to \infty$ のとき $N_{j_k} \to \infty$ であるから右辺は $0$ に収束し、したがって
+    </p>
+    $$
+    \int_X (g \circ T) \, d\nu = \int_X g \, d\nu
+    $$
+    <p>
+      を得る。$g \in C(X)$ は任意であるから $\nu$ は $T$ 不変である。
+    </p>
+    <p>
+      $(X, T)$ の一意エルゴード性より $\nu = \mu$ でなければならない。したがって $g = f$ とおくことで
+    </p>
+    $$
+    \lim_{k \to \infty} \frac{1}{N_{j_k}} \sum_{n=0}^{N_{j_k} - 1} f(T^n x_{j_k}) = \lim_{k \to \infty} \int_X f \, d\nu_{j_k} = \int_X f \, d\mu
+    $$
+    <p>
+      を得るが、これは最初の仮定 $\left| \frac{1}{N_{j_k}} \sum_{n=0}^{N_{j_k} - 1} f(T^n x_{j_k}) - \int_X f \, d\mu \right| \ge \varepsilon$ に矛盾する。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定理 21（無理数回転の一意エルゴード性と Weyl の一様分布定理の別証明）</span>
+    <p>
+      無理数 $\alpha \in \mathbb{R} \smallsetminus \mathbb{Q}$ に対して、円周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ 上の回転 $T_\alpha(x) := x + \alpha \pmod 1$ は一意エルゴード的であり、唯一の $T_\alpha$ 不変 Borel 確率測度は $\mathbb{T}$ 上の Lebesgue 測度 $\lambda$ である。その結果として、数列 $(n\alpha)_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      まず、Lebesgue 測度 $\lambda$ が平行移動不変であることから、$\lambda$ は $T_\alpha$ 不変な Borel 確率測度である。
+    </p>
+    <p>
+      次に、$\mu \in \mathcal{P}(\mathbb{T})$ を任意の $T_\alpha$ 不変な Borel 確率測度とする。任意の $k \in \mathbb{Z} \smallsetminus \{0\}$ に対して連続関数 $e_k(x) := e^{2\pi i k x}$ を考えると、$\mu$ の $T_\alpha$ 不変性より
+    </p>
+    $$
+    \int_{\mathbb{T}} e_k(x) \, d\mu(x) = \int_{\mathbb{T}} e_k(x + \alpha) \, d\mu(x) = e^{2\pi i k \alpha} \int_{\mathbb{T}} e_k(x) \, d\mu(x)
+    $$
+    <p>
+      が成り立つ。$\alpha \notin \mathbb{Q}$ かつ $k \ne 0$ であるから $e^{2\pi i k \alpha} \ne 1$ であり、ゆえに
+    </p>
+    $$
+    \int_{\mathbb{T}} e_k(x) \, d\mu(x) = 0 = \int_{\mathbb{T}} e_k(x) \, d\lambda(x)
+    $$
+    <p>
+      を得る。$k = 0$ のときは $\mu(\mathbb{T}) = 1 = \lambda(\mathbb{T})$ であるから、和の線形性によりすべての三角多項式 $P$ に対して $\int_{\mathbb{T}} P \, d\mu = \int_{\mathbb{T}} P \, d\lambda$ が成り立つ。
+    </p>
+    <p>
+      補題 5（Fejér の定理）より、任意の $f \in C(\mathbb{T})$ は三角多項式で一様近似できるから、すべての $f \in C(\mathbb{T})$ に対して $\int_{\mathbb{T}} f \, d\mu = \int_{\mathbb{T}} f \, d\lambda$ が成り立つ。Riesz の表現定理の一意性より $\mu = \lambda$ である。よって $(\mathbb{T}, T_\alpha)$ は一意エルゴード的である。
+    </p>
+    <p>
+      したがって定理 20 を初期点 $x = \pi(\alpha)$ に適用すると、すべての $f \in C(\mathbb{T}) = C(\mathbb{R}/\mathbb{Z})$ に対して
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} f(\{n\alpha\}) = \lim_{N \to \infty} \frac{1}{N} \sum_{n=0}^{N-1} f(T_\alpha^n(\pi(\alpha))) = \int_0^1 f(x) \, dx
+    $$
+    <p>
+      が成り立つ。あとは定理 6 の証明の第 3 段階（指示関数 $\mathbf{1}_{[a, b)}$ を $C(\mathbb{R}/\mathbb{Z})$ の元で上下から挟み込む議論）と全く同様にして、$(n\alpha)_{n=1}^{\infty}$ が法 $1$ で一様分布することが従う。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env remark">
+    <span class="env-title">注意 22（Birkhoff の個別エルゴード定理との違い）</span>
+    <p>
+      一般のエルゴード的な保測力学系に対して Birkhoff の個別エルゴード定理を適用した場合、時間平均の収束が保証されるのは「測度 $0$ の集合を除いたほとんどすべての初期点 $x$」に対してのみである。そのため、Birkhoff の定理だけでは特定の初期点 $x = 0$ から出発する軌道 $(n\alpha)_{n=1}^{\infty}$ の一様分布を直接結論づけることはできない。無理数回転が単なるエルゴード性よりも強い「一意エルゴード性」を持つからこそ、定理 20 によって例外点のない一様収束が保証され、任意の初期点 $x_0$ に対する $(x_0 + n\alpha)_{n=1}^{\infty}$ の一様分布が導かれるのである。
+    </p>
+  </div>
+</section>
+
+<section id="sec8">
+  <h2>8. 多項式への発展：van der Corput の差分法と Weyl の多項式一様分布定理</h2>
+  <p>
+    Weyl は 1916 年の論文 [1] において、一次式 $n\alpha$ のみならず、一般の多項式 $P(n)$ の小数部分も一様分布することを示した。その証明を極めて簡潔かつ統一的に行うための強力な道具が、van der Corput による差分補題である [2]。
+  </p>
+
+  <div class="math-env">
+    <span class="env-title">補題 23（van der Corput の不等式）</span>
+    <p>
+      任意の正整数 $N$、任意の複素数 $z_1, z_2, \dots, z_N \in \mathbb{C}$、および任意の整数 $1 \le H \le N$ に対して、
+    </p>
+    $$
+    \left| \sum_{n=1}^{N} z_n \right|^2 \le \frac{N + H - 1}{H} \sum_{n=1}^{N} |z_n|^2 + \frac{2(N + H - 1)}{H} \sum_{h=1}^{H-1} \left( 1 - \frac{h}{H} \right) \operatorname{Re} \sum_{n=1}^{N-h} z_{n+h} \overline{z_n}
+    $$
+    <p>
+      が成り立つ。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      便宜上、$n \le 0$ または $n > N$ となるすべての整数 $n$ に対して $z_n := 0$ と定める。すると、任意の整数 $h \in \{1, 2, \dots, H\}$ に対して $\sum_{n=1}^{N} z_n = \sum_{n=1-H}^{N-1} z_{n+h}$ が成り立つ（実際、$n$ が $1 - H$ から $N - 1$ を動くとき、$n + h$ は $1 - H + h \le 1$ から $N - 1 + h \ge N$ までの整数をすべて覆う）。
+    </p>
+    <p>
+      これを $h = 1, 2, \dots, H$ について足し合わせると、
+    </p>
+    $$
+    H \sum_{n=1}^{N} z_n = \sum_{n=1-H}^{N-1} \sum_{h=1}^{H} z_{n+h}
+    $$
+    <p>
+      を得る。外側の和の項数は $(N - 1) - (1 - H) + 1 = N + H - 1$ であるから、Cauchy–Schwarz の不等式を適用すると、
+    </p>
+    $$
+    H^2 \left| \sum_{n=1}^{N} z_n \right|^2 \le (N + H - 1) \sum_{n=1-H}^{N-1} \left| \sum_{h=1}^{H} z_{n+h} \right|^2
+    $$
+    <p>
+      が成り立つ。右辺の和を展開すると、
+    </p>
+    $$
+    \sum_{n=1-H}^{N-1} \left| \sum_{h=1}^{H} z_{n+h} \right|^2 = \sum_{h_1=1}^{H} \sum_{h_2=1}^{H} \sum_{n=1-H}^{N-1} z_{n+h_1} \overline{z_{n+h_2}}
+    $$
+    <p>
+      となる。この和を $h_1 = h_2$、$h_1 > h_2$、$h_1 < h_2$ の $3$ つに分類する。
+    </p>
+    <ol>
+      <li>$h_1 = h_2$ のとき、各 $h_1 \in \{1, \dots, H\}$ に対して $\sum_{n=1-H}^{N-1} |z_{n+h_1}|^2 = \sum_{m=1}^{N} |z_m|^2$ であるから、合計は $H \sum_{m=1}^{N} |z_m|^2$ である。</li>
+      <li>$h_1 > h_2$ のとき、$h := h_1 - h_2 \in \{1, \dots, H - 1\}$ とおく。固定された $h$ に対して、$1 \le h_2 < h_1 \le H$ かつ $h_1 - h_2 = h$ となる組 $(h_1, h_2)$ は $h_2 = 1, \dots, H - h$ のちょうど $H - h$ 個存在する。また、それぞれの組に対して $m := n + h_2$ と変数変換すると、$z_{m+h} \overline{z_m}$ が $0$ でないのは $1 \le m \le N - h$ の範囲に限られるから、$\sum_{n=1-H}^{N-1} z_{n+h_1} \overline{z_{n+h_2}} = \sum_{m=1}^{N-h} z_{m+h} \overline{z_m}$ である。</li>
+      <li>$h_1 < h_2$ のときの和は、$h_1$ と $h_2$ を入れ替えることで $h_1 > h_2$ のときの和の複素共役に等しい。</li>
+    </ol>
+    <p>
+      以上を合わせると、
+    </p>
+    $$
+    \sum_{n=1-H}^{N-1} \left| \sum_{h=1}^{H} z_{n+h} \right|^2 = H \sum_{m=1}^{N} |z_m|^2 + 2 \sum_{h=1}^{H-1} (H - h) \operatorname{Re} \sum_{m=1}^{N-h} z_{m+h} \overline{z_m}
+    $$
+    <p>
+      を得る。これを Cauchy–Schwarz の不等式から得た式に代入し、両辺を $H^2$ で割ることで求める不等式が従う。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">系 24（van der Corput の差分定理）</span>
+    <p>
+      実数列 $(x_n)_{n=1}^{\infty}$ が、任意の正整数 $h \ge 1$ に対して差分列 $(x_{n+h} - x_n)_{n=1}^{\infty}$ が法 $1$ で一様分布するという性質を持つならば、元の数列 $(x_n)_{n=1}^{\infty}$ も法 $1$ で一様分布する [2]。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      任意の $k \in \mathbb{Z} \smallsetminus \{0\}$ と任意の正整数 $H \ge 1$ を固定する。$N \ge H$ を満たす任意の正整数 $N$ に対して、$z_n := e^{2\pi i k x_n}$（$n = 1, \dots, N$）とおく。すべての $n$ で $|z_n| = 1$ であり、$z_{n+h} \overline{z_n} = e^{2\pi i k (x_{n+h} - x_n)}$ である。補題 23 を適用して両辺を $N^2$ で割ると、
+    </p>
+    $$
+    \left| \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k x_n} \right|^2 \le \frac{N + H - 1}{H N} + \frac{2(N + H - 1)}{H N} \sum_{h=1}^{H-1} \left( 1 - \frac{h}{H} \right) \left| \frac{1}{N} \sum_{n=1}^{N-h} e^{2\pi i k (x_{n+h} - x_n)} \right|
+    $$
+    <p>
+      を得る。
+    </p>
+    <p>
+      各 $h \in \{1, \dots, H - 1\}$ に対して、仮定より $(x_{n+h} - x_n)_{n=1}^{\infty}$ は法 $1$ で一様分布するから、定理 6（Weyl の判定法）より
+    </p>
+    $$
+    \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N-h} e^{2\pi i k (x_{n+h} - x_n)} = \lim_{N \to \infty} \frac{N - h}{N} \cdot \frac{1}{N - h} \sum_{n=1}^{N-h} e^{2\pi i k (x_{n+h} - x_n)} = 0
+    $$
+    <p>
+      が成り立つ。また $\lim_{N \to \infty} \frac{N + H - 1}{H N} = \frac{1}{H}$ であるから、上の不等式で $N \to \infty$ として上極限をとると、
+    </p>
+    $$
+    \limsup_{N \to \infty} \left| \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k x_n} \right|^2 \le \frac{1}{H}
+    $$
+    <p>
+      を得る。$H \ge 1$ は任意であるから、$\lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k x_n} = 0$ が成り立つ。よって定理 6 より $(x_n)_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定理 25（Weyl の多項式一様分布定理）</span>
+    <p>
+      実係数多項式 $P(x) = a_d x^d + a_{d-1} x^{d-1} + \dots + a_1 x + a_0$（$d \ge 1$）において、係数 $a_1, a_2, \dots, a_d$ のうち少なくとも $1$ つが無理数であるとする。このとき、数列 $(P(n))_{n=1}^{\infty}$ は法 $1$ で一様分布する [1, 2]。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      第 1 段階として、最高次係数 $a_d$ が無理数である場合を次数 $d \ge 1$ に関する帰納法で示す。
+    </p>
+    <p>
+      $d = 1$ のとき、$P(n) = a_1 n + a_0$ かつ $a_1 \in \mathbb{R} \smallsetminus \mathbb{Q}$ である。任意の $k \in \mathbb{Z} \smallsetminus \{0\}$ に対して
+    </p>
+    $$
+    \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k (a_1 n + a_0)} = e^{2\pi i k a_0} \cdot \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k a_1 n}
+    $$
+    <p>
+      であり、定理 7 の証明より右辺は $N \to \infty$ で $0$ に収束する。よって定理 6 より $(P(n))_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+    <p>
+      次に $d \ge 2$ とし、次数 $d - 1$ 以下の多項式に対して主張が成り立つと仮定する。任意の正整数 $h \ge 1$ に対して、差分多項式 $Q_h(x) := P(x + h) - P(x)$ を考えると、二項展開より $Q_h(x)$ は次数 $d - 1$ の多項式であり、その $x^{d-1}$ の係数は $d h a_d$ である。$d h \in \mathbb{Z} \smallsetminus \{0\}$ かつ $a_d \in \mathbb{R} \smallsetminus \mathbb{Q}$ より $d h a_d \in \mathbb{R} \smallsetminus \mathbb{Q}$ であるから、帰納法の仮定より数列 $(Q_h(n))_{n=1}^{\infty}$ は法 $1$ で一様分布する。$h \ge 1$ は任意であるから、系 24（van der Corput の差分定理）より $(P(n))_{n=1}^{\infty}$ も法 $1$ で一様分布する。
+    </p>
+    <p>
+      第 2 段階として、一般の場合を示す。$a_1, \dots, a_d$ のうち無理数であるものの最大の添字を $m \in \{1, \dots, d\}$ とする。$m = d$ ならば第 1 段階に帰着されるから、$m < d$ とする。このとき $a_{m+1}, \dots, a_d$ はすべて有理数であるから、ある正整数 $q \ge 1$ が存在して、すべての $j \in \{m + 1, \dots, d\}$ に対して $q a_j \in \mathbb{Z}$ となる。
+    </p>
+    <p>
+      各 $r \in \{1, 2, \dots, q\}$ に対して多項式 $R_r(y) := P(q y + r)$ を考える。$j \in \{m + 1, \dots, d\}$ に対して $a_j (q y + r)^j = a_j r^j + \sum_{l=1}^{j} \binom{j}{l} (q a_j) q^{l-1} r^{j-l} y^l$ であり、$l \ge 1$ の項の係数はすべて整数である。したがって、任意の整数 $y$ に対して
+    </p>
+    $$
+    R_r(y) - \left( \sum_{j=0}^{m} a_j (q y + r)^j + \sum_{j=m+1}^{d} a_j r^j \right) \in \mathbb{Z}
+    $$
+    <p>
+      が成り立つ。ここで $S_r(y) := \sum_{j=0}^{m} a_j (q y + r)^j + \sum_{j=m+1}^{d} a_j r^j$ は $y$ に関する次数 $m$ の多項式であり、その $y^m$ の係数は $a_m q^m$ である。$q^m \in \mathbb{Z} \smallsetminus \{0\}$ かつ $a_m \in \mathbb{R} \smallsetminus \mathbb{Q}$ より $a_m q^m \in \mathbb{R} \smallsetminus \mathbb{Q}$ であるから、第 1 段階より数列 $(S_r(y))_{y=1}^{\infty}$ は法 $1$ で一様分布する。さらに任意の整数 $y$ で $R_r(y) - S_r(y) \in \mathbb{Z}$ であるから、$(R_r(y))_{y=1}^{\infty}$ も法 $1$ で一様分布する。
+    </p>
+    <p>
+      任意の $k \in \mathbb{Z} \smallsetminus \{0\}$ と正整数 $N$ をとり、$N = K q + s$（$K \in \mathbb{Z}_{\ge 0}$、$0 \le s < q$）と表す。和を法 $q$ の剰余類に分解すると、
+    </p>
+    $$
+    \frac{1}{N} \sum_{n=1}^{N} e^{2\pi i k P(n)} = \frac{K q}{N} \cdot \frac{1}{q} \sum_{r=1}^{q} \left( \frac{1}{K} \sum_{y=0}^{K-1} e^{2\pi i k R_r(y)} \right) + \frac{1}{N} \sum_{n=Kq+1}^{N} e^{2\pi i k P(n)}
+    $$
+    <p>
+      が成り立つ。$N \to \infty$ のとき $K \to \infty$、$\frac{K q}{N} \to 1$ であり、各 $r \in \{1, \dots, q\}$ に対して定理 6 より $\frac{1}{K} \sum_{y=0}^{K-1} e^{2\pi i k R_r(y)} \to 0$ である。また第 2 項の絶対値は $\frac{s}{N} < \frac{q}{N} \to 0$ である。ゆえに左辺は $0$ に収束し、定理 6 より $(P(n))_{n=1}^{\infty}$ は法 $1$ で一様分布する。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+</section>
+
+<section id="sec9">
+  <h2>9. 数値積分への応用：Koksma の不等式と準モンテカルロ法</h2>
+  <p>
+    命題 3 により、法 $1$ で一様分布する数列 $(x_n)_{n=1}^{\infty}$ を用いれば、積分 $\int_{0}^{1} f(x) \, dx$ を標本平均 $\frac{1}{N} \sum_{n=1}^{N} f(\{x_n\})$ で近似できる。この近似誤差を点列の不一致度と関数の滑らかさ（変動）の積によって定量的に評価するのが <strong>Koksma の不等式</strong> である [2]。
+  </p>
+
+  <div class="math-env">
+    <span class="env-title">定義 26（星型不一致度 / star discrepancy）</span>
+    <p>
+      実数列 $\omega = (x_n)_{n=1}^{\infty}$ と正整数 $N$ に対して、
+    </p>
+    $$
+    D_N^*(\omega) := \sup_{0 < t \le 1} \left| \frac{1}{N} \#\{n \in \{1, 2, \dots, N\} \mid \{x_n\} \in [0, t)\} - t \right|
+    $$
+    <p>
+      を $\omega$ の $N$ 次星型不一致度 (star discrepancy) と呼ぶ。定義 13 の不一致度 $D_N(\omega)$ との間には、三角不等式により常に $D_N^*(\omega) \le D_N(\omega) \le 2 D_N^*(\omega)$ が成り立つ。
+    </p>
+  </div>
+
+  <div class="math-env">
+    <span class="env-title">定理 27（$C^1$ 級関数に対する Koksma の不等式）</span>
+    <p>
+      実数列 $\omega = (x_n)_{n=1}^{\infty}$、正整数 $N$、および区間 $[0, 1]$ 上の連続微分可能な関数 $f \in C^1([0, 1])$ に対して、
+    </p>
+    $$
+    \left| \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) - \int_{0}^{1} f(x) \, dx \right| \le D_N^*(\omega) \int_{0}^{1} |f'(t)| \, dt
+    $$
+    <p>
+      が成り立つ。
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-title">証明</span>
+    <p>
+      任意の $x \in [0, 1]$ に対して、微分積分学の基本定理より
+    </p>
+    $$
+    f(x) = f(1) - \int_{x}^{1} f'(t) \, dt = f(1) - \int_{0}^{1} \mathbf{1}_{[0, t)}(x) f'(t) \, dt
+    $$
+    <p>
+      が成り立つ（任意の $x \in [0, 1]$ に対して、$t \in (0, 1]$ が $x \in [0, t)$ を満たすことと $x < t \le 1$ であることは同値であり、$t = x$ の $1$ 点は積分値に影響しない）。
+    </p>
+    <p>
+      この等式に $x = \{x_n\}$（$n = 1, \dots, N$）を代入して平均をとると、和と積分の線形性より
+    </p>
+    $$
+    \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) = f(1) - \int_{0}^{1} \left( \frac{1}{N} \#\{1 \le n \le N \mid \{x_n\} \in [0, t)\} \right) f'(t) \, dt
+    $$
+    <p>
+      を得る。一方、部分積分により
+    </p>
+    $$
+    \int_{0}^{1} f(x) \, dx = \Big[ x f(x) \Big]_{0}^{1} - \int_{0}^{1} t f'(t) \, dt = f(1) - \int_{0}^{1} t f'(t) \, dt
+    $$
+    <p>
+      が成り立つ。両式の差をとると、
+    </p>
+    $$
+    \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) - \int_{0}^{1} f(x) \, dx = -\int_{0}^{1} \left( \frac{1}{N} \#\{1 \le n \le N \mid \{x_n\} \in [0, t)\} - t \right) f'(t) \, dt
+    $$
+    <p>
+      となる。両辺の絶対値をとり、定義 26 の星型不一致度で被積分関数を上から評価することで、
+    </p>
+    $$
+    \left| \frac{1}{N} \sum_{n=1}^{N} f(\{x_n\}) - \int_{0}^{1} f(x) \, dx \right| \le \int_{0}^{1} D_N^*(\omega) |f'(t)| \, dt = D_N^*(\omega) \int_{0}^{1} |f'(t)| \, dt
+    $$
+    <p>
+      を得る。
+    </p>
+    <div class="qed">$\square$</div>
+  </div>
+
+  <div class="math-env remark">
+    <span class="env-title">注意 28（準モンテカルロ法と高次元への一般化）</span>
+    <ol>
+      <li><strong>有界変動関数と高次元化</strong>：定理 27 は一般の有界変動関数 $f$ に対しても $\int_{0}^{1} |f'(t)| \, dt$ を全変動 $V(f)$ に置き換えた形で成り立つ。さらに $d$ 次元単位立方体 $[0, 1]^d$ 上の Hardy–Krause の意味での有界変動関数に対して一般化されたものが <strong>Koksma–Hlawka の不等式</strong> である [2]。</li>
+      <li><strong>モンテカルロ法との比較</strong>：乱数を用いる通常のモンテカルロ法では、数値積分の誤差のオーダーは中心極限定理により確率的に $O(N^{-1/2})$ である。これに対し、定理 17 と例 18 で見たように黄金比などの無理数回転（あるいは Halton 列、Sobol 列、Kronecker 列などの低不一致度点列）を用いる <strong>準モンテカルロ法 (quasi-Monte Carlo method)</strong> では、決定論的な誤差評価として $O\left(\frac{(\log N)^d}{N}\right)$ を達成できる。これは金融工学におけるデリバティブ価格評価やコンピュータグラフィックスのレイトレーシングなど、高次元数値積分において広く応用されている。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="sec10">
+  <h2>10. 現代的な発展の鳥瞰</h2>
+  <p>
+    Weyl の一様分布定理の思想は、20 世紀後半から現代にかけて、数論・力学系・表現論を横断する巨大な理論へと発展している。
+  </p>
+  <ol>
+    <li>
+      <strong>多次元トーラスと Kronecker の定理</strong>：実数 $1, \alpha_1, \dots, \alpha_d$ が $\mathbb{Q}$ 上線形独立であるとき、$\mathbb{R}^d$ の点列 $(n\alpha_1, \dots, n\alpha_d)_{n=1}^{\infty}$ は $d$ 次元トーラス $(\mathbb{R}/\mathbb{Z})^d$ 上の Haar 測度に関して一様分布する。これは $d$ 次元の三角多項式と指標 $e^{2\pi i (k_1 x_1 + \dots + k_d x_d)}$（$(k_1, \dots, k_d) \in \mathbb{Z}^d \smallsetminus \{0\}$）に対する多次元 Weyl の判定法から、1 次元と全く同様に証明される。
+    </li>
+    <li>
+      <strong>コンパクト群上の Peter–Weyl の定理と一様分布</strong>：円周 $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ を一般のコンパクト位相群 $G$ に置き換え、三角多項式を $G$ の有限次元既約ユニタリ表現の行列成分に置き換えることで、$G$ 上の Haar 測度に関する一様分布の判定法が得られる（Peter–Weyl の定理が Fejér の定理の役割を果たす）。例えば、$G = \mathrm{SU}(2)$ 上の佐藤–Tate 予想（楕円曲線の Frobenius 固有値の分布）は、非可換コンパクト群における一様分布定理の深遠な数論的実例である。
+    </li>
+    <li>
+      <strong>等質力学系における一様分布と Ratner の定理</strong>：Weyl の多項式一様分布定理（定理 25）は、力学系の観点からはべき零多様体 (nilmanifold) 上の平行移動の一様分布として再解釈できる（Furstenberg, Leibman らによる理論）。さらに、一般の Lie 群 $G$ の格子 $\Gamma$ による商空間 $G/\Gamma$ 上の冪単流 (unipotent flow) に対して、任意の軌道の閉包が等質部分多様体になり、その上の Haar 測度に関して一様分布することを主張する <strong>Ratner の一様分布定理</strong>（1991 年）[5] は、Weyl の定理の非可換・高次元における究極的な一般化の一つであり、Oppenheim 予想の解決をはじめ解析数論に革新をもたらした。
+    </li>
+    <li>
+      <strong>素数上の和への発展（Vinogradov の定理）</strong>：自然数 $n = 1, 2, 3, \dots$ の代わりに素数 $p = 2, 3, 5, 7, \dots$ のみを動かした数列 $(p\alpha)_{p \text{ : prime}}$ も、任意の無理数 $\alpha$ に対して法 $1$ で一様分布することが Vinogradov（1947 年）[6] によって証明されている。これは円周法と指数和の評価を用いた解析数論の金字塔であり、Goldbach 予想（三素数定理）の証明とも密接に結びついている。
+    </li>
+  </ol>
+</section>
+
+<hr>
+
+<section id="refs" class="references">
+  <h2>参考文献</h2>
+  <ol>
+    <li>
+      H. Weyl, <em>Über die Gleichverteilung von Zahlen mod. Eins</em>, Mathematische Annalen <strong>77</strong> (1916), 313–352.
+      (<a href="https://eudml.org/doc/158730" target="_blank" rel="noopener noreferrer">EuDML</a>)
+    </li>
+    <li>
+      L. Kuipers and H. Niederreiter, <em>Uniform Distribution of Sequences</em>, John Wiley &amp; Sons, New York, 1974 (reprinted by Dover Publications, Mineola, NY, 2006).
+      (<a href="https://web.maths.unsw.edu.au/~josefdick/preprints/KuipersNied_book.pdf" target="_blank" rel="noopener noreferrer">PDF</a>)
+    </li>
+    <li>
+      E. M. Stein and R. Shakarchi, <em>Fourier Analysis: An Introduction</em>, Princeton Lectures in Analysis, Vol. 1, Princeton University Press, Princeton, NJ, 2003.
+      (<a href="http://kryakin.site/am2/Stein-Shakarchi-1-Fourier_Analysis.pdf" target="_blank" rel="noopener noreferrer">PDF</a>)
+    </li>
+    <li>
+      W. M. Schmidt, <em>Irregularities of distribution, VII</em>, Acta Arithmetica <strong>21</strong> (1972), 45–50.
+      (<a href="https://eudml.org/doc/205130" target="_blank" rel="noopener noreferrer">EuDML</a>)
+    </li>
+    <li>
+      M. Ratner, <em>On Raghunathan's measure conjecture</em>, Annals of Mathematics <strong>134</strong> (1991), no. 3, 545–607.
+      (<a href="https://annals.math.princeton.edu/1991/134-3/p02" target="_blank" rel="noopener noreferrer">Annals of Mathematics</a>)
+    </li>
+    <li>
+      I. M. Vinogradov, <em>The method of trigonometrical sums in the theory of numbers</em> (Russian), Trudy Mat. Inst. Steklov. <strong>23</strong> (1947), 3–109.
+      (<a href="https://www.mathnet.ru/eng/tm1022" target="_blank" rel="noopener noreferrer">Math-Net.Ru</a>)
+    </li>
+  </ol>
+</section>
+
+</body>
+</html>
