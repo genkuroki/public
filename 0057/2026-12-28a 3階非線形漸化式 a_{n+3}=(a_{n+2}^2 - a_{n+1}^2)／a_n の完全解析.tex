@@ -1,0 +1,1077 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[japanese, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{japanese}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont[japanese]{rm}{Noto Sans CJK JP}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\definecolor{accentblue}{RGB}{29, 78, 216}
+\definecolor{accentgreen}{RGB}{22, 163, 74}
+\definecolor{accentamber}{RGB}{217, 119, 6}
+\definecolor{accentred}{RGB}{220, 38, 38}
+\definecolor{mutedgray}{RGB}{87, 96, 106}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accentblue,
+  urlcolor=accentblue,
+  pdftitle={3階非線形漸化式 a_{n+3} = (a_{n+2}^2 - a_{n+1}^2)/a_n の完全解析}
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{定義}[section]
+\newtheorem{theorem}[definition]{定理}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{example}[definition]{例}
+\newtheorem{remark}[definition]{注意}
+
+\renewcommand{\proofname}{証明}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries 3階非線形漸化式 $a_{n+3} = \dfrac{a_{n+2}^2 - a_{n+1}^2}{a_n}$ の完全解析}\\[0.8em]
+  {\normalsize\color{mutedgray} 保存量・一般解・幾何学的解釈・可解カオス・Markov 漸化式・クラスター代数・Laurent 現象}
+\end{center}
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\tableofcontents
+\vspace{1.2em}
+
+% ==================== Section 1 ====================
+\section{序論と基本設定}
+
+本稿では、次の3階非線形漸化式の代数的・解析的・幾何学的構造を徹底的に調べる。
+
+\begin{definition}[主対象となる3階双線形漸化式]
+実数（または複素数）の列 $\{a_n\}_{n \ge 0}$ がすべての $n \ge 0$ に対して $a_n \neq 0$ かつ
+\[
+  a_{n+3} = \frac{a_{n+2}^2 - a_{n+1}^2}{a_n} \quad \Longleftrightarrow \quad a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2
+\]
+を満たすとき、この漸化式を本稿では\textbf{マイナス型3階双線形漸化式}と呼ぶ。初期値 $(a_0, a_1, a_2)$ に対してすべての $n \ge 0$ で $a_n \neq 0$ が成り立つとき、列 $\{a_n\}_{n \ge 0}$ は well-defined であるという。なお、時間並進不変性により、添字を $n \ge 1$（初期値 $(a_1, a_2, a_3)$）から開始しても完全に同じ議論が成り立つ。
+\end{definition}
+
+この漸化式は一見すると複雑な3階非線形方程式であるが、以下の驚くべき諸性質を併せ持つ。
+
+\begin{itemize}
+  \item \textbf{保存量（第1積分）の存在：}Heron の公式に現れる4次対称式を分子にもつ有理関数 $K$ が、すべての $n$ に対して一定となる。
+  \item \textbf{初等関数による完全な可解性：}$K$ の符号に応じて、双曲線関数 $\sinh$、三角関数 $\sin$、あるいは線形関数と Fibonacci 型線形漸化式の組み合わせにより、一般項が陽に書き下される。
+  \item \textbf{初等幾何学的解釈：}$K < 0$ の場合、連続する3項は一定の外接円半径 $R$ をもつ三角形の3辺を与え、漸化式そのものが円に内接する等脚台形における Ptolemy の定理と一致する。
+  \item \textbf{正の代数エントロピーと可解カオス：}初期値の有理式としての次数は黄金比 $\phi$ の冪で指数増大し、代数エントロピー $\log \phi > 0$ をもつにもかかわらず、超越変換によって線形化可能である。
+  \item \textbf{Laurent 現象と Markov 漸化式・クラスター代数との対比：}右辺の符号を正に変えた Markov 漸化式 $x_{n+3} x_n = x_{n+2}^2 + x_{n+1}^2$ と同様に Laurent 現象を満たすが、Markov 漸化式は非可積分であり一般解が知られていないのに対し、マイナス型は完全に解けるという顕著な対照を示す。
+\end{itemize}
+
+また、定義 1.1 の漸化式は次の3つの基本的な対称性をもつ。
+
+\begin{proposition}[漸化式の基本対称性]
+列 $\{a_n\}_{n \ge 0}$ が漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ を満たすとき、次が成り立つ。
+\begin{enumerate}
+  \item \textbf{スケーリング不変性（同次性）：}任意の非零定数 $\lambda \neq 0$ に対し、$b_n = \lambda a_n$ も同じ漸化式を満たす。
+  \item \textbf{時間並進不変性：}任意の整数 $m \ge 0$ に対し、$b_n = a_{n+m}$ も同じ漸化式を満たす。
+  \item \textbf{周期3の符号不変性：}任意の周期3の符号列 $\{\varepsilon_n\}_{n \ge 0} \subset \{+1, -1\}$（すなわちすべての $n \ge 0$ で $\varepsilon_{n+3} = \varepsilon_n$ を満たす列）に対し、$b_n = \varepsilon_n a_n$ も同じ漸化式を満たす。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) および (2) は代入により直ちに確認できる。(3) については、$\varepsilon_n^2 = 1$ および $\varepsilon_{n+3} = \varepsilon_n$ より、
+\[
+  b_{n+3} b_n = (\varepsilon_{n+3} a_{n+3})(\varepsilon_n a_n) = \varepsilon_n^2 a_{n+3} a_n = a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2 = (\varepsilon_{n+2} a_{n+2})^2 - (\varepsilon_{n+1} a_{n+1})^2 = b_{n+2}^2 - b_{n+1}^2
+\]
+が成り立つ。
+\end{proof}
+
+% ==================== Section 2 ====================
+\section{保存量と Heron の公式に現れる対称式}
+
+まず、本漸化式の保存量の分子に現れる4次対称多項式を定義し、その代数的および幾何学的性質を明らかにする。
+
+\begin{definition}[Heron 型対称多項式]
+3変数 $a, b, c$ に関する4次斉次多項式 $P(a, b, c)$ を次で定義する。
+\[
+  P(a, b, c) := a^4 + b^4 + c^4 - 2a^2 b^2 - 2b^2 c^2 - 2c^2 a^2.
+\]
+\end{definition}
+
+\begin{proposition}[因数分解および Heron の公式との関係]
+多項式 $P(a, b, c)$ は次のように因数分解される。
+\[
+  P(a, b, c) = -(a + b + c)(b + c - a)(c + a - b)(a + b - c).
+\]
+さらに、$a, b, c > 0$ が三角形の3辺の長さをなすとき、その面積を $S$、半周長を $s = \dfrac{a + b + c}{2}$ とすると、Heron の公式 $S = \sqrt{s(s - a)(s - b)(s - c)}$ により
+\[
+  P(a, b, c) = -16 S^2
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+右辺の積の符号を除いた式を $Q(a, b, c) = (a + b + c)(b + c - a)(c + a - b)(a + b - c)$ とおく。和と差の積の公式を繰り返し適用すると、
+\begin{align*}
+  Q(a, b, c)
+  &= \bigl\{ (b + c)^2 - a^2 \bigr\} \bigl\{ a^2 - (b - c)^2 \bigr\} \\
+  &= \bigl\{ 2bc + (b^2 + c^2 - a^2) \bigr\} \bigl\{ 2bc - (b^2 + c^2 - a^2) \bigr\} \\
+  &= 4b^2 c^2 - (b^2 + c^2 - a^2)^2 \\
+  &= 4b^2 c^2 - (b^4 + c^4 + a^4 + 2b^2 c^2 - 2c^2 a^2 - 2a^2 b^2) \\
+  &= 2a^2 b^2 + 2b^2 c^2 + 2c^2 a^2 - a^4 - b^4 - c^4 \\
+  &= -P(a, b, c)
+\end{align*}
+を得る。よって $P(a, b, c) = -Q(a, b, c)$ である。
+
+また、$s = \dfrac{a + b + c}{2}$ とおくと、$2s = a + b + c$、$2(s - a) = b + c - a$、$2(s - b) = c + a - b$、$2(s - c) = a + b - c$ であるから、これらを掛け合わせることにより
+\[
+  16 S^2 = 16 s(s - a)(s - b)(s - c) = Q(a, b, c) = -P(a, b, c)
+\]
+が従う。
+\end{proof}
+
+\begin{proposition}[平方の差の表示と余弦定理・外接円半径]
+任意の $a, b, c$ に対し、次の恒等式が成り立つ。
+\[
+  P(a, b, c) = (a^2 + c^2 - b^2)^2 - 4a^2 c^2.
+\]
+特に $a, b, c > 0$ が三角形の3辺の長さであり、辺 $b$ の対角を $B$、外接円の半径を $R$ とすると、
+\[
+  \frac{P(a, b, c)}{4 a^2 b^2 c^2} = -\frac{\sin^2 B}{b^2} = -\frac{1}{4 R^2}
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$P(a, b, c)$ の $a, b, c$ に関する対称性と命題 2.2 の証明途中の式 $P(a, b, c) = (b^2 + c^2 - a^2)^2 - 4b^2 c^2$ において $a$ と $b$ を入れ替えれば、直ちに
+\[
+  P(a, b, c) = (a^2 + c^2 - b^2)^2 - 4a^2 c^2
+\]
+を得る。
+
+三角形において余弦定理より $a^2 + c^2 - b^2 = 2ac \cos B$ であるから、これを上式に代入すると
+\[
+  P(a, b, c) = (2ac \cos B)^2 - 4a^2 c^2 = -4a^2 c^2 (1 - \cos^2 B) = -4a^2 c^2 \sin^2 B
+\]
+となる。両辺を $4a^2 b^2 c^2$ で割り、正弦定理 $\dfrac{b}{\sin B} = 2R$ を用いれば、
+\[
+  \frac{P(a, b, c)}{4 a^2 b^2 c^2} = -\frac{\sin^2 B}{b^2} = -\frac{1}{4 R^2}
+\]
+が従う。
+\end{proof}
+
+\begin{proposition}[$P(a, b, c)$ の符号と三角不等式]
+$a, b, c > 0$ とする。このとき $P(a, b, c)$ の符号は次の3通りに分類される。
+\begin{enumerate}
+  \item $P(a, b, c) < 0 \iff$ 3つの三角不等式 $b + c > a,\ c + a > b,\ a + b > c$ がすべて成り立つ（正の面積をもつ三角形が存在する）。
+  \item $P(a, b, c) = 0 \iff a + b = c,\ b + c = a,\ c + a = b$ のいずれかが成り立つ（三角形が一直線上に退化する）。
+  \item $P(a, b, c) > 0 \iff a > b + c,\ b > c + a,\ c > a + b$ のいずれか1つが成り立つ（三角不等式が破れ、実三角形は存在しない）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$a, b, c > 0$ より $a + b + c > 0$ である。また、3数 $X = b + c - a,\ Y = c + a - b,\ Z = a + b - c$ のうち任意の2つの和は $X + Y = 2c > 0,\ Y + Z = 2a > 0,\ Z + X = 2b > 0$ となるため、$X, Y, Z$ のうち負になり得るのは高々1つである。命題 2.2 より $P(a, b, c) = -(a + b + c)XYZ$ であるから、
+\begin{itemize}
+  \item $P < 0 \iff XYZ > 0 \iff X > 0,\ Y > 0,\ Z > 0$、
+  \item $P = 0 \iff XYZ = 0 \iff X, Y, Z$ のいずれかが $0$、
+  \item $P > 0 \iff XYZ < 0 \iff X, Y, Z$ のうちちょうど1つが負
+\end{itemize}
+となる。
+\end{proof}
+
+以上の準備のもとで、漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ の保存量の不変性を厳密に証明する。
+
+\begin{theorem}[保存量 $K$ の不変性]
+列 $\{a_n\}_{n \ge 0}$ がすべての $n \ge 0$ で $a_n \neq 0$ かつ $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ を満たすとする。各 $n \ge 0$ に対して
+\[
+  K_n := \frac{P(a_n, a_{n+1}, a_{n+2})}{4 a_n^2 a_{n+1}^2 a_{n+2}^2} = \frac{a_n^4 + a_{n+1}^4 + a_{n+2}^4 - 2a_n^2 a_{n+1}^2 - 2a_{n+1}^2 a_{n+2}^2 - 2a_{n+2}^2 a_n^2}{4 a_n^2 a_{n+1}^2 a_{n+2}^2}
+\]
+と定義する。このとき、すべての $n \ge 0$ に対して $K_{n+1} = K_n$ が成り立つ。すなわち、$K = K_n$ は $n$ によらない定数（保存量・第1積分）である。
+\end{theorem}
+
+\begin{proof}
+$4 K_n$ の分子の各項を分母 $a_n^2 a_{n+1}^2 a_{n+2}^2$ で割って整理すると、
+\[
+  4 K_n = \frac{a_n^2}{a_{n+1}^2 a_{n+2}^2} + \left( \frac{a_{n+1}^2}{a_n^2 a_{n+2}^2} + \frac{a_{n+2}^2}{a_n^2 a_{n+1}^2} - \frac{2}{a_n^2} \right) - \frac{2}{a_{n+1}^2} - \frac{2}{a_{n+2}^2}
+\]
+となる。括弧内の3項を通分し、漸化式 $a_{n+2}^2 - a_{n+1}^2 = a_n a_{n+3}$ を代入すると、
+\begin{align*}
+  \frac{a_{n+1}^2}{a_n^2 a_{n+2}^2} + \frac{a_{n+2}^2}{a_n^2 a_{n+1}^2} - \frac{2}{a_n^2}
+  &= \frac{a_{n+1}^4 + a_{n+2}^4 - 2 a_{n+1}^2 a_{n+2}^2}{a_n^2 a_{n+1}^2 a_{n+2}^2} \\
+  &= \frac{(a_{n+2}^2 - a_{n+1}^2)^2}{a_n^2 a_{n+1}^2 a_{n+2}^2} \\
+  &= \frac{a_n^2 a_{n+3}^2}{a_n^2 a_{n+1}^2 a_{n+2}^2} = \frac{a_{n+3}^2}{a_{n+1}^2 a_{n+2}^2}
+\end{align*}
+を得る。したがって、
+\[
+  4 K_n = \frac{a_n^2 + a_{n+3}^2}{a_{n+1}^2 a_{n+2}^2} - \frac{2}{a_{n+1}^2} - \frac{2}{a_{n+2}^2}
+\]
+が成り立つ。
+
+一方、$4 K_{n+1}$ に対しても $a_{n+3}^2$ を分母に含む3項をまとめると、
+\[
+  4 K_{n+1} = \frac{a_{n+3}^2}{a_{n+1}^2 a_{n+2}^2} + \left( \frac{a_{n+1}^2}{a_{n+2}^2 a_{n+3}^2} + \frac{a_{n+2}^2}{a_{n+1}^2 a_{n+3}^2} - \frac{2}{a_{n+3}^2} \right) - \frac{2}{a_{n+1}^2} - \frac{2}{a_{n+2}^2}
+\]
+となる。同様に括弧内の3項を通分して $a_{n+2}^2 - a_{n+1}^2 = a_n a_{n+3}$ を代入すると、
+\[
+  \frac{a_{n+1}^2}{a_{n+2}^2 a_{n+3}^2} + \frac{a_{n+2}^2}{a_{n+1}^2 a_{n+3}^2} - \frac{2}{a_{n+3}^2} = \frac{(a_{n+2}^2 - a_{n+1}^2)^2}{a_{n+1}^2 a_{n+2}^2 a_{n+3}^2} = \frac{a_n^2 a_{n+3}^2}{a_{n+1}^2 a_{n+2}^2 a_{n+3}^2} = \frac{a_n^2}{a_{n+1}^2 a_{n+2}^2}
+\]
+となる。ゆえに
+\[
+  4 K_{n+1} = \frac{a_n^2 + a_{n+3}^2}{a_{n+1}^2 a_{n+2}^2} - \frac{2}{a_{n+1}^2} - \frac{2}{a_{n+2}^2} = 4 K_n
+\]
+が成り立ち、$K_{n+1} = K_n$ が示された。
+\end{proof}
+
+% ==================== Section 3 ====================
+\section{一般解の完全な導出と具体例}
+
+保存量 $K$ を用いて、実数列解 $\{a_n\}_{n \ge 0}$ の一般項を完全に決定する。まず補助的な線形漸化式に関する基本事実を整理しておく。
+
+\begin{lemma}[Fibonacci 型線形漸化式と Binet の公式]
+実数列 $\{x_n\}_{n \ge 0}$ が線形漸化式
+\[
+  x_{n+2} = x_{n+1} + x_n \quad (n \ge 0)
+\]
+を満たすとき、黄金比 $\phi = \dfrac{1 + \sqrt{5}}{2}$ およびその共役 $\bar{\phi} = \dfrac{1 - \sqrt{5}}{2}$ を用いて、$x_n$ は
+\[
+  x_n = \alpha \phi^n + \beta \bar{\phi}^n \quad \left( \alpha = \frac{x_1 - \bar{\phi} x_0}{\sqrt{5}},\quad \beta = \frac{\phi x_0 - x_1}{\sqrt{5}} \right)
+\]
+と一意に表される。また、標準的な Fibonacci 数列を $F_{-1} = 1,\ F_0 = 0,\ F_1 = 1,\ F_{k+2} = F_{k+1} + F_k$ と定めると、添字を $n \ge 1$ から開始した列 $\{x_n\}_{n \ge 1}$ はすべての $n \ge 1$ に対して
+\[
+  x_n = F_{n-2} x_1 + F_{n-1} x_2
+\]
+と表される。さらに、すべての $n$ に対して
+\[
+  x_{n+3} = x_{n+2} + x_{n+1}, \qquad x_n = x_{n+2} - x_{n+1}
+\]
+が成り立つ。
+\end{lemma}
+
+\begin{proof}
+特性方程式 $\lambda^2 - \lambda - 1 = 0$ の相異なる2根が $\phi, \bar{\phi}$ であり、$\phi - \bar{\phi} = \sqrt{5}$ である。$x_0 = \alpha + \beta,\ x_1 = \alpha \phi + \beta \bar{\phi}$ を $\alpha, \beta$ について解くことで Binet 型表示が得られる。$x_n = F_{n-2} x_1 + F_{n-1} x_2$ については、$n = 1$ で $F_{-1} x_1 + F_0 x_2 = x_1$、$n = 2$ で $F_0 x_1 + F_1 x_2 = x_2$ が成り立ち、右辺が同じ線形漸化式を満たすことから帰納法によりすべての $n \ge 1$ で成立する。
+\end{proof}
+
+次に、保存量 $K$ の定義式を変形しておく。命題 2.3 より $P(a_n, a_{n+1}, a_{n+2}) = (a_{n+2}^2 + a_n^2 - a_{n+1}^2)^2 - 4a_n^2 a_{n+2}^2$ であるから、$P(a_n, a_{n+1}, a_{n+2}) = 4 K a_n^2 a_{n+1}^2 a_{n+2}^2$ を整理すると、すべての $n \ge 0$ に対して次の基本恒等式が成り立つ。
+\begin{equation}
+  (a_{n+2}^2 + a_n^2 - a_{n+1}^2)^2 = 4 a_n^2 a_{n+2}^2 (1 + K a_{n+1}^2). \tag{3.1}
+\end{equation}
+
+\begin{theorem}[実数解の完全分類と一般解]
+実数列 $\{a_n\}_{n \ge 0}$ がすべての $n \ge 0$ で $a_n \neq 0$ かつ $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ を満たすとする。定理 2.5 で定まる保存量 $K \in \mathbb{R}$ の符号に応じて、ある周期3の符号列 $\{\varepsilon_n\}_{n \ge 0} \subset \{+1, -1\}$（$\varepsilon_{n+3} = \varepsilon_n$）と、Fibonacci 型線形漸化式 $x_{n+2} = x_{n+1} + x_n$ を満たす実数列 $\{x_n\}_{n \ge 0}$ が存在し、次が成り立つ。
+\begin{enumerate}
+  \item \textbf{$K < 0$（三角型）のとき：}$C = \dfrac{1}{\sqrt{-K}} > 0$ とおくと、すべての $n \ge 0$ に対して
+    \[
+      a_n = \varepsilon_n C \sin(x_n) = \varepsilon_n \frac{1}{\sqrt{-K}} \sin(\alpha \phi^n + \beta \bar{\phi}^n).
+    \]
+    ただし $x_n \notin \pi \mathbb{Z}$ である。
+  \item \textbf{$K > 0$（双曲型）のとき：}$C = \dfrac{1}{\sqrt{K}} > 0$ とおくと、すべての $n \ge 0$ に対して
+    \[
+      a_n = \varepsilon_n C \sinh(x_n) = \varepsilon_n \frac{1}{\sqrt{K}} \sinh(\alpha \phi^n + \beta \bar{\phi}^n).
+    \]
+    ただし $x_n \neq 0$ である。
+  \item \textbf{$K = 0$（退化・線形型）のとき：}すべての $n \ge 0$ に対して
+    \[
+      a_n = \varepsilon_n x_n = \varepsilon_n (\alpha \phi^n + \beta \bar{\phi}^n).
+    \]
+    ただし $x_n \neq 0$ である。
+\end{enumerate}
+逆に、上記のいずれかの形で与えられ、すべての $n \ge 0$ で $a_n \neq 0$ となる列 $\{a_n\}_{n \ge 0}$ は、漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ の解である。
+\end{theorem}
+
+\begin{proof}
+$K$ の符号によって3つの場合に分け、各場合について初期3項 $(a_0, a_1, a_2)$ の表示と数学的帰納法による一般項の決定を行う。
+
+\textbf{場合 1：$K < 0$ のとき。}
+$C = \dfrac{1}{\sqrt{-K}} > 0$ とおくと、$K = -\dfrac{1}{C^2}$ である。式 (3.1) において左辺は非負、かつ $4 a_n^2 a_{n+2}^2 > 0$ なので、すべての $n \ge 0$ に対して $1 - \dfrac{a_{n+1}^2}{C^2} \ge 0$、すなわち $|a_{n+1}| \le C$ が成り立つ。$P(a_0, a_1, a_2)$ の対称性より $a_0$ についても同様に $|a_0| \le C$ が従う（命題 2.3 で $a_0, a_1, a_2$ の役割を入れ替えればよい）。
+
+よって、$\sin x_0 = \dfrac{a_0}{C},\ \sin x_1 = \dfrac{a_1}{C}$ を満たす実数 $x_0, x_1 \in \left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$ が存在する。ここで $u = \dfrac{a_2}{C}$ とおき、$n = 0$ の式 (3.1) の両辺を $C^4$ で割ると、
+\[
+  (u^2 + \sin^2 x_0 - \sin^2 x_1)^2 = 4 u^2 \sin^2 x_0 (1 - \sin^2 x_1) = 4 u^2 \sin^2 x_0 \cos^2 x_1
+\]
+を得る。両辺の平方根をとると、ある符号 $\tau \in \{+1, -1\}$ に対して $u$ は次の2次方程式を満たす。
+\[
+  u^2 - 2\tau (\sin x_0 \cos x_1) u + (\sin^2 x_0 - \sin^2 x_1) = 0.
+\]
+この2次方程式の判別式の $1/4$ を計算すると、
+\begin{align*}
+  D/4 &= \sin^2 x_0 \cos^2 x_1 - \sin^2 x_0 + \sin^2 x_1 \\
+  &= -\sin^2 x_0 (1 - \cos^2 x_1) + \sin^2 x_1 \\
+  &= -\sin^2 x_0 \sin^2 x_1 + \sin^2 x_1 = \sin^2 x_1 \cos^2 x_0
+\end{align*}
+となる。よって解の公式より、ある符号 $\sigma_1, \sigma_2 \in \{+1, -1\}$ を用いて
+\[
+  u = \tau \sin x_0 \cos x_1 \pm \cos x_0 \sin x_1 = \sigma_1 \sin(x_1 + \sigma_2 x_0)
+\]
+と表される（$\tau$ と複号の組み合わせにより $\sin(x_1 + x_0),\ -\sin(x_1 + x_0),\ \sin(x_1 - x_0),\ -\sin(x_1 - x_0)$ の4通りのいずれかである）。
+
+ここで次のように符号と初期角を調整する。もし $\sigma_2 = +1$ ならば $\varepsilon_0 = +1,\ \varepsilon_1 = +1,\ \varepsilon_2 = \sigma_1$、$\tilde{x}_0 = x_0,\ \tilde{x}_1 = x_1$ とおく。もし $\sigma_2 = -1$ ならば $\varepsilon_0 = -1,\ \varepsilon_1 = +1,\ \varepsilon_2 = \sigma_1$、$\tilde{x}_0 = -x_0,\ \tilde{x}_1 = x_1$ とおく（$\sin(-\tilde{x}_0) = -\sin \tilde{x}_0$ より $\varepsilon_0 C \sin \tilde{x}_0 = (-1) C (-\sin x_0) = a_0$ となる）。記号を改めて $\tilde{x}_0, \tilde{x}_1$ を $x_0, x_1$ と書き、$x_{n+2} = x_{n+1} + x_n$ および $\varepsilon_{n+3} = \varepsilon_n$（$n \ge 0$）で数列を定義すると、$n = 0, 1, 2$ に対して
+\[
+  a_n = \varepsilon_n C \sin(x_n)
+\]
+が成立している。
+
+以下、$n \ge 0$ に関する数学的帰納法で $a_{n+3} = \varepsilon_{n+3} C \sin(x_{n+3})$ を示す。$k \le n + 2$ で主張が成り立つと仮定する。和積の公式から従う恒等式 $\sin^2 A - \sin^2 B = \sin(A + B)\sin(A - B)$、および $\varepsilon_{n+2}^2 = \varepsilon_{n+1}^2 = 1$、$x_{n+2} + x_{n+1} = x_{n+3}$、$x_{n+2} - x_{n+1} = x_n$、$\varepsilon_n^{-1} = \varepsilon_n = \varepsilon_{n+3}$ を用いると、
+\begin{align*}
+  a_{n+3} = \frac{a_{n+2}^2 - a_{n+1}^2}{a_n}
+  &= \frac{C^2 \bigl(\sin^2(x_{n+2}) - \sin^2(x_{n+1})\bigr)}{\varepsilon_n C \sin(x_n)} \\
+  &= \frac{C \sin(x_{n+2} + x_{n+1}) \sin(x_{n+2} - x_{n+1})}{\varepsilon_n \sin(x_n)} \\
+  &= \frac{C \sin(x_{n+3}) \sin(x_n)}{\varepsilon_n \sin(x_n)} = \varepsilon_{n+3} C \sin(x_{n+3})
+\end{align*}
+を得る（$a_n \neq 0$ より $\sin(x_n) \neq 0$ なので約分は正当である）。これにより場合 1 が完全に示された。
+
+\textbf{場合 2：$K > 0$ のとき。}
+$C = \dfrac{1}{\sqrt{K}} > 0$ とおくと、$K = \dfrac{1}{C^2}$ である。写像 $\sinh : \mathbb{R} \to \mathbb{R}$ は全単射なので、$\sinh x_0 = \dfrac{a_0}{C},\ \sinh x_1 = \dfrac{a_1}{C}$ を満たす実数 $x_0, x_1 \in \mathbb{R}$ が一意に定まる。$u = \dfrac{a_2}{C}$ として $n = 0$ の式 (3.1) を $C^4$ で割ると、
+\[
+  (u^2 + \sinh^2 x_0 - \sinh^2 x_1)^2 = 4 u^2 \sinh^2 x_0 (1 + \sinh^2 x_1) = 4 u^2 \sinh^2 x_0 \cosh^2 x_1
+\]
+を得る。両辺の平方根をとると、ある符号 $\tau \in \{+1, -1\}$ に対して
+\[
+  u^2 - 2\tau (\sinh x_0 \cosh x_1) u + (\sinh^2 x_0 - \sinh^2 x_1) = 0
+\]
+が成り立つ。この2次方程式の判別式の $1/4$ は、$\cosh^2 x_1 - 1 = \sinh^2 x_1$ および $1 + \sinh^2 x_0 = \cosh^2 x_0$ より
+\[
+  D/4 = \sinh^2 x_0 \cosh^2 x_1 - \sinh^2 x_0 + \sinh^2 x_1 = \sinh^2 x_1 (1 + \sinh^2 x_0) = \sinh^2 x_1 \cosh^2 x_0
+\]
+となる。よって解の公式より、ある符号 $\sigma_1, \sigma_2 \in \{+1, -1\}$ に対して
+\[
+  u = \tau \sinh x_0 \cosh x_1 \pm \cosh x_0 \sinh x_1 = \sigma_1 \sinh(x_1 + \sigma_2 x_0)
+\]
+を得る。
+
+場合 1 とまったく同様に $\sinh(-x_0) = -\sinh(x_0)$ を用いて周期3の符号列 $\{\varepsilon_n\}$ と初期値 $(x_0, x_1)$ を調整すれば、$n = 0, 1, 2$ に対して $a_n = \varepsilon_n C \sinh(x_n)$（$x_2 = x_1 + x_0$）が成り立つ。あとは恒等式 $\sinh^2 A - \sinh^2 B = \sinh(A + B)\sinh(A - B)$ を用いた帰納法により、
+\[
+  a_{n+3} = \frac{C^2 \bigl(\sinh^2(x_{n+2}) - \sinh^2(x_{n+1})\bigr)}{\varepsilon_n C \sinh(x_n)} = \frac{C \sinh(x_{n+3}) \sinh(x_n)}{\varepsilon_n \sinh(x_n)} = \varepsilon_{n+3} C \sinh(x_{n+3})
+\]
+がすべての $n \ge 0$ に対して従う。
+
+\textbf{場合 3：$K = 0$ のとき。}
+$P(a_0, a_1, a_2) = 0$ であるから、命題 2.2 より
+\[
+  (a_0 + a_1 + a_2)(a_1 + a_2 - a_0)(a_2 + a_0 - a_1)(a_0 + a_1 - a_2) = 0.
+\]
+したがって、ある符号 $\sigma_1, \sigma_2 \in \{+1, -1\}$ を用いて $a_2 = \sigma_1 (a_1 + \sigma_2 a_0)$ と表される。場合 1 と同様に $\varepsilon_0 = \sigma_2,\ \varepsilon_1 = +1,\ \varepsilon_2 = \sigma_1$ かつ $\varepsilon_{n+3} = \varepsilon_n$ と定め、$x_n = \varepsilon_n a_n$ とおくと、$x_2 = x_1 + x_0$ が成り立つ。
+
+命題 1.2 (3) より列 $\{x_n\}_{n \ge 0}$ も同じ漸化式 $x_{n+3} x_n = x_{n+2}^2 - x_{n+1}^2$ を満たす。$x_{n+2} = x_{n+1} + x_n$ が成り立つと仮定すると、$x_{n+2} - x_{n+1} = x_n \neq 0$ であるから、
+\[
+  x_{n+3} = \frac{x_{n+2}^2 - x_{n+1}^2}{x_n} = \frac{(x_{n+2} + x_{n+1})(x_{n+2} - x_{n+1})}{x_n} = x_{n+2} + x_{n+1}
+\]
+を得る。よって帰納法によりすべての $n \ge 0$ で $x_{n+2} = x_{n+1} + x_n$ が成り立ち、$a_n = \varepsilon_n x_n$ である。
+
+逆の主張は、各場合における帰納ステップの計算をそのまま逆向きにたどることで直ちに確認できる。
+\end{proof}
+
+定理 3.2 で得られた3つの型の特徴と漸近挙動を表 1 にまとめる。
+
+\begin{table}[htbp]
+\centering
+\caption{保存量 $K$ の符号による一般解の分類と漸近挙動}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.9cm}}
+\toprule
+$K$ の符号 & 一般解 $a_n$ & 用いる恒等式 & 漸近挙動（$n \to \infty$） \\
+\midrule
+\textbf{$K > 0$}（双曲型） & $a_n = \varepsilon_n C \sinh(x_n)$（$C = 1/\sqrt{K}$） & $\sinh^2 A - \sinh^2 B = \sinh(A + B)\sinh(A - B)$ & \textbf{二重指数関数的に発散}（$\alpha \neq 0$ のとき $|a_n| \sim \frac{C}{2} \exp(|\alpha| \phi^n)$） \\
+\midrule
+\textbf{$K < 0$}（三角型） & $a_n = \varepsilon_n C \sin(x_n)$（$C = 1/\sqrt{-K}$） & $\sin^2 A - \sin^2 B = \sin(A + B)\sin(A - B)$ & \textbf{有界な振動}（$|a_n| \le C$、一般に準周期的・カオス的） \\
+\midrule
+\textbf{$K = 0$}（退化・線形型） & $a_n = \varepsilon_n x_n$（$C \to \infty$ の極限） & $A^2 - B^2 = (A + B)(A - B)$ & \textbf{単一指数関数的に発散}（$\alpha \neq 0$ のとき $|a_n| \sim |\alpha| \phi^n$） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{基本的な具体例}
+
+\begin{example}[Fibonacci 数列：$K = 0$ の場合]
+標準的な Fibonacci 数列を $F_0 = 0,\ F_1 = 1,\ F_{k+2} = F_{k+1} + F_k$ で定義する。初期値を $(a_0, a_1, a_2) = (1, 1, 2)$ とすると、
+\[
+  P(1, 1, 2) = -(1 + 1 + 2)(1 + 2 - 1)(2 + 1 - 1)(1 + 1 - 2) = 0
+\]
+より $K = 0$ である。定理 3.2 (3) より $a_n = F_{n+1}$ となり、数列は
+\[
+  1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ \dots
+\]
+と Fibonacci 数列そのものを生成する。
+\end{example}
+
+\begin{example}[二重指数的な整数列 $a_n = F_{2 F_{n+1}}$：$K > 0$ の場合]
+初期値を $(a_0, a_1, a_2) = (1, 1, 3)$ とすると、漸化式に従って順次計算することにより
+\[
+  a_0 = 1,\quad a_1 = 1,\quad a_2 = 3,\quad a_3 = 8,\quad a_4 = 55,\quad a_5 = 987,\quad a_6 = 121393,\ \dots
+\]
+という正の整数列が得られる（整数になる理由は第7節の Laurent 現象による）。
+
+この初期値に対する保存量 $K$ を計算すると、
+\[
+  P(1, 1, 3) = 1^4 + 1^4 + 3^4 - 2(1 + 9 + 9) = 83 - 38 = 45, \qquad K = \frac{45}{4 \cdot 1^2 \cdot 1^2 \cdot 3^2} = \frac{5}{4} > 0
+\]
+であり、$C = \dfrac{1}{\sqrt{K}} = \dfrac{2}{\sqrt{5}}$ である。ここで $x_0 = x_1 = 2 \log \phi$ とおくと、$\phi - \phi^{-1} = 1$ および $\phi + \phi^{-1} = \sqrt{5}$ より $\phi^2 - \phi^{-2} = \sqrt{5}$ であるから、
+\[
+  C \sinh(2 \log \phi) = \frac{2}{\sqrt{5}} \cdot \frac{\phi^2 - \phi^{-2}}{2} = 1 = a_0 = a_1
+\]
+が成り立つ。さらに $x_2 = x_1 + x_0 = 4 \log \phi$ に対して、$\phi^4 - \phi^{-4} = (\phi^2 - \phi^{-2})(\phi^2 + \phi^{-2}) = \sqrt{5} \cdot 3 = 3\sqrt{5}$ より
+\[
+  C \sinh(4 \log \phi) = \frac{2}{\sqrt{5}} \cdot \frac{3\sqrt{5}}{2} = 3 = a_2
+\]
+となる。したがって、$x_n = 2 F_{n+1} \log \phi$（$F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, \dots$）および $\varepsilon_n \equiv 1$ として定理 3.2 (2) を適用すると、すべての $n \ge 0$ に対して
+\[
+  a_n = \frac{2}{\sqrt{5}} \sinh(2 F_{n+1} \log \phi) = \frac{\phi^{2 F_{n+1}} - \phi^{-2 F_{n+1}}}{\sqrt{5}} = \frac{\phi^{2 F_{n+1}} - \bar{\phi}^{2 F_{n+1}}}{\sqrt{5}} = F_{2 F_{n+1}}
+\]
+が得られる（$\bar{\phi} = -\phi^{-1}$ より $\bar{\phi}^{2m} = \phi^{-2m}$ であることに注意せよ）。実際、$F_2 = 1,\ F_2 = 1,\ F_4 = 3,\ F_6 = 8,\ F_{10} = 55,\ F_{16} = 987,\ F_{26} = 121393$ と完全に一致する。これは Fibonacci 数列の添字にさらに Fibonacci 数列が入った二重指数的な整数列である。
+\end{example}
+
+\begin{example}[有界な振動解とゼロ除算：$K < 0$ の場合]
+初期値を $(a_0, a_1, a_2) = (1, 1, 1)$ とすると、
+\[
+  P(1, 1, 1) = 1 + 1 + 1 - 2(1 + 1 + 1) = -3, \qquad K = -\frac{3}{4} < 0
+\]
+であるが、$a_3 = (1^2 - 1^2)/1 = 0$ となり $a_4$ の計算でゼロ除算が生じてしまう（実際、$x_0 = x_1 = \dfrac{\pi}{3}$ に対応し、$x_3 = \pi$ で $\sin(x_3) = 0$ となるためである）。
+
+一方、初期値を $(a_0, a_1, a_2) = (1,\ 1,\ \sqrt{2})$ とすると、$P(1, 1, \sqrt{2}) = 1 + 1 + 4 - 2(1 + 2 + 2) = -4$、$K = -\dfrac{4}{4 \cdot 1 \cdot 1 \cdot 2} = -\dfrac{1}{2} < 0$、$C = \sqrt{2}$ となる。これは $x_0 = \dfrac{\pi}{4},\ x_1 = \dfrac{\pi}{4},\ x_2 = \dfrac{\pi}{2}$ に対応し、$x_n = \dfrac{\pi}{4} F_{n+1}$ となる。$F_{n+1}$ が $4$ の倍数となる最小の添字は $F_6 = 8$（$n = 5$）であるため、$a_5 = 0$ で停止する。すべての $n \ge 0$ で $a_n \neq 0$ を保つ有界振動解を得るには、たとえば $x_0 / \pi$ や $x_1 / \pi$ が $\mathbb{Q}$ 上 $1$ と線形独立な無理数となるように初期値を選べばよい。
+\end{example}
+
+\subsection{具体的な初期条件に対する一般項の導出（$n \ge 1$）}
+
+以下では、添字が $n = 1$ から始まる4つの具体的な初期条件 $(a_1, a_2, a_3)$ に対して、保存量 $K$ と一般項を完全に決定する。標準的な Fibonacci 数列を $F_{-1} = 1,\ F_0 = 0,\ F_1 = 1,\ F_2 = 1,\ F_3 = 2,\ F_4 = 3,\ \dots$ とし、補題 3.1 の表示 $x_n = F_{n-2} x_1 + F_{n-1} x_2$（$n \ge 1$）を用いる。
+
+\begin{example}[初期条件 (1)：$a_1 = 1,\ a_2 = 1,\ a_3 = \dfrac{5}{2}$]
+まず $P(1, 1, 5/2)$ と保存量 $K$ を計算する。命題 2.2 より、
+\[
+  P\!\left(1, 1, \frac{5}{2}\right) = -\left(1 + 1 + \frac{5}{2}\right)\left(1 + \frac{5}{2} - 1\right)\left(\frac{5}{2} + 1 - 1\right)\left(1 + 1 - \frac{5}{2}\right) = -\frac{9}{2} \cdot \frac{5}{2} \cdot \frac{5}{2} \cdot \left(-\frac{1}{2}\right) = \frac{225}{16}.
+\]
+分母は $4 a_1^2 a_2^2 a_3^2 = 4 \cdot 1^2 \cdot 1^2 \cdot \dfrac{25}{4} = 25$ であるから、
+\[
+  K = \frac{225/16}{25} = \frac{9}{16} > 0
+\]
+となり、\textbf{双曲型}（$C = \dfrac{1}{\sqrt{K}} = \dfrac{4}{3}$）である。
+
+$\sinh(x_1) = \dfrac{a_1}{C} = \dfrac{3}{4}$ より $\cosh(x_1) = \sqrt{1 + \dfrac{9}{16}} = \dfrac{5}{4}$ であるから、
+\[
+  e^{x_1} = \cosh(x_1) + \sinh(x_1) = \frac{5}{4} + \frac{3}{4} = 2 \quad \Longrightarrow \quad x_1 = \log 2.
+\]
+同様に $a_2 = 1$ より $x_2 = \log 2$ である。$x_3 = x_1 + x_2 = 2 \log 2 = \log 4$ を確認すると、
+\[
+  C \sinh(x_3) = \frac{4}{3} \cdot \frac{4 - 1/4}{2} = \frac{4}{3} \cdot \frac{15}{8} = \frac{5}{2} = a_3
+\]
+と一致する（$\varepsilon_n \equiv 1$）。よって $x_n = F_n \log 2$ であり、すべての $n \ge 1$ に対する一般項は次で与えられる：
+\[
+  a_n = \frac{4}{3} \sinh(F_n \log 2) = \frac{2}{3} \left( 2^{F_n} - 2^{-F_n} \right).
+\]
+実際、$n = 4$ では $F_4 = 3$ より $a_4 = \dfrac{2}{3}\left(8 - \dfrac{1}{8}\right) = \dfrac{21}{4}$ となり、漸化式からの値 $\dfrac{(5/2)^2 - 1^2}{1} = \dfrac{21}{4}$ と一致する。
+\end{example}
+
+\begin{example}[初期条件 (2)：$a_1 = 3,\ a_2 = 4,\ a_3 = 5$]
+$(3, 4, 5)$ は面積 $S = 6$、外接円半径 $R = \dfrac{5}{2}$ の直角三角形の3辺である。命題 2.3 より
+\[
+  K = -\frac{1}{4 R^2} = -\frac{1}{25} < 0
+\]
+となり、\textbf{三角型}（$C = 2R = 5$）である。
+
+$\sin(x_1) = \dfrac{3}{5},\ \sin(x_2) = \dfrac{4}{5}$ を満たす鋭角 $x_1 = \arcsin\!\left(\dfrac{3}{5}\right),\ x_2 = \arcsin\!\left(\dfrac{4}{5}\right)$ をとると、$x_1 + x_2 = \dfrac{\pi}{2}$ であるから $\sin(x_1 + x_2) = 1 = \dfrac{a_3}{5}$ が成り立つ（$\varepsilon_n \equiv 1$）。したがって $x_n = F_{n-2} x_1 + F_{n-1} x_2$ として、一般項は次で与えられる：
+\[
+  a_n = 5 \sin\!\bigl(F_{n-2} x_1 + F_{n-1} x_2\bigr) = 5 \sin\!\left( F_{n-1} \frac{\pi}{2} - (F_{n-1} - F_{n-2}) x_1 \right) \qquad \left(x_1 = \arcsin\frac{3}{5}\right).
+\]
+（$n \ge 3$ では $F_{n-1} - F_{n-2} = F_{n-3}$ である。）
+
+\textbf{well-defined 性の確認：}Niven の定理より、$\sin(x_1) = 3/5$ を満たす角 $x_1$ について $x_1 / \pi$ は無理数である。$F_{n-1} - F_{n-2} = 0$ となるのは $n = 3$ のみであり、そのとき $x_3 = \pi/2 \notin \pi\mathbb{Z}$ である。$n \neq 3$ では $F_{n-1} - F_{n-2} \neq 0$ であるため $x_n / \pi \notin \mathbb{Z}$ となり、すべての $n \ge 1$ に対して $a_n \neq 0$ が保証される。すなわち、この解はゼロ除算を起こすことなく $|a_n| \le 5$ の範囲で無限に振動し続ける。実際、最初の数項は
+\[
+  a_1 = 3,\quad a_2 = 4,\quad a_3 = 5,\quad a_4 = 3,\quad a_5 = -4,\quad a_6 = \frac{7}{5},\ \dots
+\]
+となり、公式の値と一致する。
+\end{example}
+
+\begin{example}[初期条件 (3)：$a_1 = 2,\ a_2 = 3,\ a_3 = 4$]
+命題 2.2 より、
+\[
+  P(2, 3, 4) = -(2 + 3 + 4)(3 + 4 - 2)(4 + 2 - 3)(2 + 3 - 4) = -9 \cdot 5 \cdot 3 \cdot 1 = -135.
+\]
+分母は $4 a_1^2 a_2^2 a_3^2 = 4 \cdot 4 \cdot 9 \cdot 16 = 2304$ であるから、
+\[
+  K = -\frac{135}{2304} = -\frac{15}{256} < 0
+\]
+となり、\textbf{三角型}（$C = \dfrac{1}{\sqrt{-K}} = \dfrac{16}{\sqrt{15}}$、外接円半径 $R = \dfrac{8}{\sqrt{15}}$）である。
+
+鋭角 $x_1, x_2 \in (0, \pi/2)$ を
+\[
+  \sin(x_1) = \frac{2}{C} = \frac{\sqrt{15}}{8}, \quad \cos(x_1) = \frac{7}{8}; \qquad \sin(x_2) = \frac{3}{C} = \frac{3\sqrt{15}}{16}, \quad \cos(x_2) = \frac{11}{16}
+\]
+と定めると、加法定理より
+\[
+  \sin(x_1 + x_2) = \frac{\sqrt{15}}{8} \cdot \frac{11}{16} + \frac{7}{8} \cdot \frac{3\sqrt{15}}{16} = \frac{32\sqrt{15}}{128} = \frac{\sqrt{15}}{4} = \frac{4}{C} = \frac{a_3}{C}
+\]
+となり、$x_3 = x_1 + x_2$ および $\varepsilon_n \equiv 1$ で完全に一致する（なお $\cos(x_1 + x_2) = \dfrac{1}{4} > 0$ であり、三角形 $(2, 3, 4)$ の最大内角 $\pi - x_3$ は鈍角である）。したがって、一般項は次で与えられる：
+\[
+  a_n = \frac{16}{\sqrt{15}} \sin\!\bigl(F_{n-2} x_1 + F_{n-1} x_2\bigr), \qquad x_1 = \arccos\!\left(\frac{7}{8}\right),\quad x_2 = \arccos\!\left(\frac{11}{16}\right).
+\]
+実際、$n = 4$ では $x_4 = x_2 + x_3$ に対して $\sin(x_4) = \dfrac{3\sqrt{15}}{16}\cdot\dfrac{1}{4} + \dfrac{11}{16}\cdot\dfrac{\sqrt{15}}{4} = \dfrac{7\sqrt{15}}{32}$ となるため $a_4 = \dfrac{16}{\sqrt{15}}\cdot\dfrac{7\sqrt{15}}{32} = \dfrac{7}{2}$ となり、漸化式からの値 $\dfrac{4^2 - 3^2}{2} = \dfrac{7}{2}$ と一致する。
+\end{example}
+
+\begin{example}[初期条件 (4)：$a_1 = 4,\ a_2 = 5,\ a_3 = 6$]
+命題 2.2 より、
+\[
+  P(4, 5, 6) = -(4 + 5 + 6)(5 + 6 - 4)(6 + 4 - 5)(4 + 5 - 6) = -15 \cdot 7 \cdot 5 \cdot 3 = -1575.
+\]
+分母は $4 a_1^2 a_2^2 a_3^2 = 4 \cdot 16 \cdot 25 \cdot 36 = 57600$ であるから、
+\[
+  K = -\frac{1575}{57600} = -\frac{7}{256} < 0
+\]
+となり、\textbf{三角型}（$C = \dfrac{1}{\sqrt{-K}} = \dfrac{16}{\sqrt{7}}$、外接円半径 $R = \dfrac{8}{\sqrt{7}}$）である。
+
+鋭角 $x_1, x_2 \in (0, \pi/2)$ を
+\[
+  \sin(x_1) = \frac{4}{C} = \frac{\sqrt{7}}{4}, \quad \cos(x_1) = \frac{3}{4}; \qquad \sin(x_2) = \frac{5}{C} = \frac{5\sqrt{7}}{16}, \quad \cos(x_2) = \frac{9}{16}
+\]
+と定めると、加法定理より
+\[
+  \sin(x_1 + x_2) = \frac{\sqrt{7}}{4} \cdot \frac{9}{16} + \frac{3}{4} \cdot \frac{5\sqrt{7}}{16} = \frac{24\sqrt{7}}{64} = \frac{3\sqrt{7}}{8} = \frac{6}{C} = \frac{a_3}{C}
+\]
+および $\cos(x_1 + x_2) = \dfrac{27 - 35}{64} = -\dfrac{1}{8}$ を得る。
+
+ここで注目すべき幾何学的性質が現れる。$\cos(2 x_1) = 2\cos^2(x_1) - 1 = 2 \cdot \dfrac{9}{16} - 1 = \dfrac{1}{8} = -\cos(x_3) = \cos(\pi - x_3)$ かつ $2 x_1, \pi - x_3 \in (0, \pi)$ であるため、
+\[
+  \pi - x_3 = 2 x_1 \quad \Longleftrightarrow \quad x_3 = \pi - 2 x_1
+\]
+が厳密に成り立つ（3辺が $4, 5, 6$ の三角形は最大角が最小角のちょうど2倍であるという古典的事実）。したがって $x_2 = x_3 - x_1 = \pi - 3 x_1$ となり、すべての $n \ge 1$ に対して $x_n$ は $x_1 = \arccos(3/4)$ のみで表される：
+\[
+  x_n = F_{n-2} x_1 + F_{n-1} (\pi - 3 x_1) = F_{n-1} \pi - (3 F_{n-1} - F_{n-2}) x_1.
+\]
+$\sin(m \pi - \theta) = (-1)^{m+1} \sin(\theta)$ を用いれば、すべての $n \ge 1$ に対する一般項は次で与えられる：
+\[
+  a_n = (-1)^{F_{n-1} + 1} \frac{16}{\sqrt{7}} \sin\!\Bigl( (3 F_{n-1} - F_{n-2}) x_1 \Bigr), \qquad x_1 = \arccos\!\left(\frac{3}{4}\right).
+\]
+（$n = 1$ では $F_0 = 0,\ F_{-1} = 1$ より $(-1)^1 \dfrac{16}{\sqrt{7}} \sin(-x_1) = \dfrac{16}{\sqrt{7}} \sin(x_1) = 4$ となり正しく成立する。）また、Niven の定理より $x_1 / \pi$ は無理数であり、$3 F_{n-1} - F_{n-2} \neq 0$（すべての $n \ge 1$）なので、この解もすべての $n \ge 1$ で $a_n \neq 0$ を保つ有界振動解である。実際、$n = 4$ では $F_3 = 2,\ F_2 = 1$ より $a_4 = -\dfrac{16}{\sqrt{7}}\sin(5 x_1) = -\dfrac{16}{\sqrt{7}}\left(-\dfrac{11\sqrt{7}}{64}\right) = \dfrac{11}{4}$ となり、漸化式からの値 $\dfrac{6^2 - 5^2}{4} = \dfrac{11}{4}$ と一致する。
+\end{example}
+
+% ==================== Section 4 ====================
+\section{三角形と等脚台形による幾何学的解釈}
+
+本節では、$K < 0$ の場合における漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ の初等幾何学的な実体を明らかにする。命題 2.3 と定理 3.2 (1) より、$K < 0$ の解は $R = \dfrac{1}{2\sqrt{-K}} > 0$ を用いて
+\[
+  a_n = 2 R \sin(x_n) \qquad (x_{n+2} = x_{n+1} + x_n)
+\]
+と表される（符号列 $\varepsilon_n$ はすべて $+1$ として一般性を失わない）。
+
+\begin{proposition}[外接円半径が一定の三角形列]
+ある $n$ に対して $x_n > 0,\ x_{n+1} > 0$ かつ $x_{n+2} = x_n + x_{n+1} < \pi$ が成り立つとする。このとき $a_n, a_{n+1}, a_{n+2} > 0$ であり、3辺の長さが $(a_n, a_{n+1}, a_{n+2})$、3つの内角が $(x_n,\ x_{n+1},\ \pi - x_{n+2})$ となる三角形 $T_n$ が存在する。さらに、三角形 $T_n$ の外接円の半径は $n$ によらず一定値 $R = \dfrac{1}{2\sqrt{-K}}$ に等しい。
+\end{proposition}
+
+\begin{proof}
+3つの角 $x_n,\ x_{n+1},\ \pi - x_{n+2}$ はいずれも正であり、その和は $x_n + x_{n+1} + (\pi - x_n - x_{n+1}) = \pi$ である。半径 $R$ の円周上に、これら3角を円周角としてもつ3頂点 $A, B, C$ をとれば、正弦定理より各対辺の長さはそれぞれ
+\[
+  2R \sin(x_n) = a_n, \qquad 2R \sin(x_{n+1}) = a_{n+1}, \qquad 2R \sin(\pi - x_{n+2}) = 2R \sin(x_{n+2}) = a_{n+2}
+\]
+となる。
+\end{proof}
+
+\begin{theorem}[等脚台形と Ptolemy の定理による漸化式の解釈]
+$x_n > 0,\ x_{n+1} > 0$ かつ $x_{n+3} = x_n + 2 x_{n+1} < \pi$ が成り立つとする。半径 $R$ の円周上に4点 $A, B, C, D$ を反時計回りにこの順にとり、弦 $AB, BC, AD$ に対する円周角がそれぞれ $x_n,\ x_{n+1},\ x_{n+1}$ となるように配置する。このとき次が成り立つ。
+\begin{enumerate}
+  \item 四角形 $ABCD$ は $AB \parallel DC$ を満たす\textbf{等脚台形}であり、各線分の長さは正弦定理により次で与えられる：
+    \[
+      AB = a_n, \qquad BC = AD = a_{n+1}, \qquad AC = BD = a_{n+2}, \qquad DC = a_{n+3}.
+    \]
+  \item 円に内接する四角形 $ABCD$ に \textbf{Ptolemy の定理}（対角線の積 $=$ 対辺の積の和）を適用すると、漸化式
+    \[
+      a_{n+2}^2 = a_n a_{n+3} + a_{n+1}^2 \quad \Longleftrightarrow \quad a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2
+    \]
+    が得られる。
+  \item 三角形 $T_n = \triangle ABC$（辺長 $a_n, a_{n+1}, a_{n+2}$）から、点 $C$ を通り $AB$ に平行な直線と外接円の交点 $D$ を作図して得られる三角形 $T_{n+1} = \triangle BCD$（辺長 $a_{n+1}, a_{n+2}, a_{n+3}$）は、同じ外接円に内接する次の三角形を与える。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+円周上で弧 $AB, BC, AD$ に対応する中心角はそれぞれ $2x_n,\ 2x_{n+1},\ 2x_{n+1}$ である。仮定 $2x_n + 4x_{n+1} = 2 x_{n+3} < 2\pi$ より、4点 $A, B, C, D$ は円周上に重複なく並び、残りの弧 $CD$ に対する中心角は $2\pi - 2 x_{n+3}$、したがって弦 $DC$ に対する円周角は $\pi - x_{n+3}$ である。
+
+弧 $BC$ と弧 $AD$ の長さが等しいため、$BC = AD$ かつ $AB \parallel DC$ であり、四角形 $ABCD$ は等脚台形となる。対角線 $AC$ および $BD$ はそれぞれ弧 $ABC$（円周角 $x_n + x_{n+1} = x_{n+2}$）および弧 $BAD$（円周角 $x_n + x_{n+1} = x_{n+2}$）に対する弦である。正弦定理により、
+\[
+  AB = 2R\sin(x_n) = a_n, \quad BC = AD = 2R\sin(x_{n+1}) = a_{n+1},
+\]
+\[
+  AC = BD = 2R\sin(x_{n+2}) = a_{n+2}, \quad DC = 2R\sin(\pi - x_{n+3}) = 2R\sin(x_{n+3}) = a_{n+3}
+\]
+が成り立つ。
+
+円に内接する四角形 $ABCD$ に Ptolemy の定理 $AC \cdot BD = AB \cdot DC + AD \cdot BC$ を適用すると、$a_{n+2}^2 = a_n a_{n+3} + a_{n+1}^2$、すなわち $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ を得る。最後に、$\triangle BCD$ の3辺は $(BC, BD, DC) = (a_{n+1}, a_{n+2}, a_{n+3})$ であり、外接円は元の円と完全に同一である。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % Coordinates on circle centered at (0,0) with radius 3.2
+  \coordinate (O) at (0, 0);
+  \coordinate (A) at (-1.20, 2.97);
+  \coordinate (B) at (1.20, 2.97);
+  \coordinate (C) at (3.19, 0.22);
+  \coordinate (D) at (-3.19, 0.22);
+
+  % Shaded triangles
+  \fill[blue!10] (A) -- (B) -- (C) -- cycle;
+  \fill[accentamber!15, opacity=0.55] (B) -- (C) -- (D) -- cycle;
+
+  % Circumcircle
+  \draw[dashed, thick, gray] (O) circle (3.2);
+
+  % Center and radius
+  \fill[black!70] (O) circle (1.8pt);
+  \draw[dotted, thick, gray] (O) -- (0, -3.2);
+  \node[right, font=\small, text=mutedgray] at (0.05, -1.6) {$R = \frac{1}{2\sqrt{-K}}$};
+  \node[below left, font=\small, text=mutedgray] at (O) {$O$};
+
+  % Diagonals
+  \draw[thick, accentblue] (A) -- (C);
+  \draw[thick, accentamber] (B) -- (D);
+
+  % Sides
+  \draw[very thick, black] (A) -- (B);
+  \draw[very thick, accentgreen] (B) -- (C);
+  \draw[very thick, accentgreen] (A) -- (D);
+  \draw[very thick, accentred] (D) -- (C);
+
+  % Vertices
+  \foreach \p/\pos/\name in {A/above left/A, B/above right/B, C/right/C, D/left/D} {
+    \fill[black] (\p) circle (2.2pt);
+    \node[\pos, font=\bfseries] at (\p) {\name};
+  }
+
+  % Edge labels
+  \node[above, font=\small] at (0, 3.0) {$a_n$};
+  \node[above right, font=\small, text=accentgreen] at (2.2, 1.65) {$a_{n+1}$};
+  \node[above left, font=\small, text=accentgreen] at (-2.2, 1.65) {$a_{n+1}$};
+  \node[font=\small, text=accentblue] at (1.0, 1.25) {$a_{n+2}$};
+  \node[font=\small, text=accentamber] at (-1.0, 1.25) {$a_{n+2}$};
+  \node[below, font=\small, text=accentred] at (0, 0.18) {$a_{n+3}$};
+
+  % Legend box on the right
+  \draw[rounded corners=4pt, draw=gray!50, fill=gray!5] (4.1, -2.5) rectangle (9.8, 3.1);
+  \node[anchor=north west, align=left, font=\footnotesize] at (4.3, 2.95) {%
+    \textbf{等脚台形 $ABCD$ ($AB \parallel DC$)}\\[0.5em]
+    $\bullet$ 上底 $AB = a_n = 2R\sin(x_n)$\\[0.35em]
+    $\bullet$ 両脚 $BC = AD = a_{n+1}$\\
+    \phantom{$\bullet$ }$= 2R\sin(x_{n+1})$\\[0.35em]
+    $\bullet$ 対角線 $AC = BD = a_{n+2}$\\
+    \phantom{$\bullet$ }$= 2R\sin(x_n + x_{n+1})$\\[0.35em]
+    $\bullet$ 下底 $DC = a_{n+3}$\\
+    \phantom{$\bullet$ }$= 2R\sin(x_n + 2x_{n+1})$\\[0.6em]
+    \textbf{Ptolemy の定理：}\\
+    $AC \cdot BD = AB \cdot DC + AD \cdot BC$\\[0.25em]
+    {\color{accentblue}\bfseries $a_{n+2}^2 = a_n a_{n+3} + a_{n+1}^2$}\\[0.6em]
+    遷移：$\triangle ABC\ (T_n) \to \triangle BCD\ (T_{n+1})$
+  };
+\end{tikzpicture}
+\caption{半径 $R = \dfrac{1}{2\sqrt{-K}}$ の外接円に内接する等脚台形 $ABCD$。三角形 $T_n = \triangle ABC$（青色領域、3辺 $a_n, a_{n+1}, a_{n+2}$）に対し、点 $C$ を通り $AB$ に平行な弦 $DC$ を引くと、次の三角形 $T_{n+1} = \triangle BCD$（黄色領域、3辺 $a_{n+1}, a_{n+2}, a_{n+3}$）が同じ外接円上に得られる。この操作で外接円が変わらないため、保存量 $K = -\dfrac{1}{4R^2}$ の不変性が幾何学的に自明となる。}
+\end{figure}
+
+\begin{remark}[$n$ が大きくなったときの円周上の折り返しとカオス的挙動]
+円周角 $x_n$ は Fibonacci 型漸化式 $x_{n+2} = x_{n+1} + x_n$ に従って指数関数的に増大するため、ステップを進めるとやがて $x_n > \pi$ となる。代数的な観点では、$x_n$ が $\pi$ の整数倍をまたぐたびに $\sin(x_n)$ の符号が反転し、$a_n$ は正負の値をとる。幾何学的には、点 $D$ が円周上を何周も回りながら（星形多角形のように交差しながら）等脚台形を作り続けることに対応し、辺長を絶対値 $|a_n| = 2R |\sin(x_n)|$ とみなせば、依然として同じ半径 $R$ の円に内接する三角形列が生成され続ける。また、初期値の $x_0 / \pi,\ x_1 / \pi$ が一般の無理数である場合、$x_n \bmod \pi$ は黄金比 $\phi$ 倍の拡大によって円周上を不規則に動き回るため、三角形 $T_n$ は同じ形に戻ることなく半径 $R$ の円内でカオス的に変形し続ける。
+\end{remark}
+
+% ==================== Section 5 ====================
+\section{代数エントロピーと可解カオス}
+
+離散力学系（有理写像）の複雑さと可積分性を測る標準的な不変量として、Bellon と Viallet（1999年）により導入された\textbf{代数エントロピー (algebraic entropy)} がある。
+
+\begin{definition}[代数エントロピー]
+有理漸化式（あるいは有理写像）に対し、初期値 $(a_0, \dots, a_{k-1})$ を不定元とみなして $a_n$ を既約有理式 $a_n = P_n / Q_n$（$P_n, Q_n$ は互いに素な多項式）として表したときの次数を $d_n := \max(\deg P_n, \deg Q_n)$ とおく。極限
+\[
+  \mathcal{E} := \lim_{n \to \infty} \frac{1}{n} \log d_n
+\]
+が存在するとき、$\mathcal{E}$ をこの系の\textbf{代数エントロピー (algebraic entropy)} と呼ぶ。
+\end{definition}
+
+離散可積分系の標準的な判定基準（Bellon--Viallet の予想）によれば、次数 $d_n$ が $n$ の多項式オーダーで成長するとき（$\mathcal{E} = 0$）は系が可積分であり、指数オーダーで成長するとき（$\mathcal{E} > 0$）は非可積分・カオス的であるとみなされる。
+
+\begin{proposition}[本漸化式の代数エントロピー]
+漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$（および次節で扱う Markov 漸化式 $x_{n+3} x_n = x_{n+2}^2 + x_{n+1}^2$）において、$a_n$ を初期値 $(a_0, a_1, a_2)$ の有理式とみなしたときの次数 $d_n$ は漸化式
+\[
+  d_{n+3} + d_n = 2 d_{n+2} \qquad (\text{十分大きい } n)
+\]
+に従い、その代数エントロピーは
+\[
+  \mathcal{E} = \log \phi = \log \left(\frac{1 + \sqrt{5}}{2}\right) > 0
+\]
+である。
+\end{proposition}
+
+\begin{proof}[証明の要点]
+第7節で証明する Laurent 現象により、すべての $n \ge 0$ に対して $a_n$ は単項式のみを分母にもつ Laurent 多項式 $a_n = N_n(a_0, a_1, a_2) / (a_0^{p_n} a_1^{q_n} a_2^{r_n})$ として既約表示される。$a_n$ の同次次数は常に $1$ であるから、分母の次数 $D_n = p_n + q_n + r_n$ と分子の次数 $\deg N_n = D_n + 1$ は同じ成長率をもつ。漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ において、$n$ が大きくなると $a_{n+2}^2$ の分母次数 $2 D_{n+2}$ が $a_{n+1}^2$ の分母次数 $2 D_{n+1}$ を支配し、かつ分子の最高次項に相殺が起きない（実際、1変数特殊化 $a_0 = a_1 = 1,\ a_2 = t$ をとれば、$a_3 = t^2 - 1$ 以降 $\deg_t a_n$ が $0, 0, 1, 2, 4, 7, 12, 20, \dots$、すなわち $d_{n+3} = 2 d_{n+2} - d_n$ を厳密に満たすことが帰納法で確かめられる）。
+
+この線形漸化式の特性方程式は
+\[
+  \lambda^3 - 2\lambda^2 + 1 = (\lambda - 1)(\lambda^2 - \lambda - 1) = 0
+\]
+であり、その3根は $\lambda = 1,\ \phi,\ \bar{\phi}$ である。最大絶対値をもつ根が黄金比 $\phi = \dfrac{1 + \sqrt{5}}{2} > 1$ であるため、$d_n \sim c \phi^n$（$c > 0$）となり、
+\[
+  \mathcal{E} = \lim_{n \to \infty} \frac{1}{n} \log d_n = \log \phi > 0
+\]
+を得る。
+\end{proof}
+
+\begin{remark}[可解カオス (solvable chaos) としての位置づけ]
+命題 5.2 より本漸化式は正の代数エントロピー $\log \phi > 0$ をもつため、双有理変換の範囲では線形化も代数的な可積分化もできない。それにもかかわらず、定理 3.2 で示した通り、超越関数（$\sin$ または $\sinh$）による変数変換を施すことで Fibonacci 型線形漸化式 $x_{n+2} = x_{n+1} + x_n$ に帰着し、一般解が陽に書き下される。
+
+離散可積分系の分野において、このような「正の代数エントロピーをもちながら超越変換を通じて陽に解ける有理写像」は\textbf{可解カオス (solvable chaos)} と呼ばれ、Grammaticos, Ramani, Viallet (2005) によって系統的に論じられている。1次元の最も有名な例は、ロジスティック写像に共役な $x_{n+1} = 2x_n^2 - 1$（解は $x_n = \cos(2^n \alpha)$、代数エントロピーは $\log 2 > 0$）である。本漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ は、固有値に $|\phi| > 1$ をもつ線形漸化式と三角・双曲線関数の恒等式が結びつくことで生じる、3階双線形写像における可解カオスの典型例となっている。
+\end{remark}
+
+\begin{remark}[Somos 数列および Gale--Robinson 漸化式との比較]
+双線形漸化式 $a_{n+k} a_n =$（2次斉次多項式）の族には、Somos-4 漸化式
+\[
+  a_{n+4} a_n = a_{n+3} a_{n+1} + a_{n+2}^2
+\]
+や、より一般の Gale--Robinson 漸化式がある。これらも本漸化式と同様に Laurent 現象を満たすが、Somos-4 や Somos-5 の次数成長は多項式オーダー（$d_n = O(n^2)$）であり、代数エントロピーは $0$（真に離散可積分）である。その一般解は楕円関数（Weierstrass の $\sigma$ 関数）で記述される。これに対し、本漸化式は代数エントロピーが正でありながら、楕円関数ではなく初等関数（三角関数・双曲線関数）で解けるという特異な位置にある。
+\end{remark}
+
+% ==================== Section 6 ====================
+\section{Markov 漸化式および一般化との比較}
+
+本節では、定義 1.1 の漸化式の右辺の符号を正に変えた \textbf{Markov 漸化式}、および係数を一般化した漸化式を取り上げ、保存量・可積分性・一般解の観点から比較する。
+
+\begin{definition}[Markov 漸化式]
+非零の数列 $\{x_n\}_{n \ge 0}$ が満たす3階双線形漸化式
+\[
+  x_{n+3} = \frac{x_{n+2}^2 + x_{n+1}^2}{x_n} \quad \Longleftrightarrow \quad x_{n+3} x_n = x_{n+2}^2 + x_{n+1}^2
+\]
+を \textbf{Markov 漸化式 (Markov recurrence)} と呼ぶ。
+\end{definition}
+
+\begin{proposition}[Markov 保存量の不変性]
+列 $\{x_n\}_{n \ge 0}$ がすべての $n \ge 0$ で $x_n \neq 0$ かつ $x_{n+3} x_n = x_{n+2}^2 + x_{n+1}^2$ を満たすとする。各 $n \ge 0$ に対して
+\[
+  M_n := \frac{x_n^2 + x_{n+1}^2 + x_{n+2}^2}{x_n x_{n+1} x_{n+2}}
+\]
+と定義すると、すべての $n \ge 0$ に対して $M_{n+1} = M_n$ が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$M_{n+1} - M_n$ を通分して計算すると、
+\begin{align*}
+  M_{n+1} - M_n
+  &= \frac{x_{n+1}^2 + x_{n+2}^2 + x_{n+3}^2}{x_{n+1} x_{n+2} x_{n+3}} - \frac{x_n^2 + x_{n+1}^2 + x_{n+2}^2}{x_n x_{n+1} x_{n+2}} \\
+  &= \frac{x_n (x_{n+1}^2 + x_{n+2}^2 + x_{n+3}^2) - x_{n+3} (x_n^2 + x_{n+1}^2 + x_{n+2}^2)}{x_n x_{n+1} x_{n+2} x_{n+3}} \\
+  &= \frac{(x_n - x_{n+3})(x_{n+1}^2 + x_{n+2}^2 - x_n x_{n+3})}{x_n x_{n+1} x_{n+2} x_{n+3}} = 0
+\end{align*}
+となり、$M_{n+1} = M_n$ が従う。
+\end{proof}
+
+\begin{example}[Markov 数列]
+Markov 漸化式に初期値 $(x_0, x_1, x_2) = (1, 1, 1)$ を与えると、保存量は $M = 3$ となり、すべての $n \ge 0$ で古典的な \textbf{Markov 方程式}
+\[
+  x_n^2 + x_{n+1}^2 + x_{n+2}^2 = 3 x_n x_{n+1} x_{n+2}
+\]
+が成り立つ。生成される正の整数列は
+\[
+  1,\ 1,\ 1,\ 2,\ 5,\ 29,\ 433,\ 37666,\ 48928105,\ \dots
+\]
+であり、Markov 木上の特定の経路に沿う Markov 数を与える。
+\end{example}
+
+\subsection{Markov 型（プラス型）とマイナス型の比較}
+
+\begin{table}[htbp]
+\centering
+\caption{Markov 型（プラス型）とマイナス型の比較}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+性質 & Markov 型（プラス型）\newline $x_{n+3} x_n = x_{n+2}^2 + x_{n+1}^2$ & マイナス型（本稿の主対象）\newline $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ \\
+\midrule
+\textbf{保存量（第1積分）} & $M = \dfrac{x_n^2 + x_{n+1}^2 + x_{n+2}^2}{x_n x_{n+1} x_{n+2}}$ & $K = \dfrac{P(a_n, a_{n+1}, a_{n+2})}{4 a_n^2 a_{n+1}^2 a_{n+2}^2}$ \\
+\midrule
+\textbf{代数エントロピー} & $\log \phi > 0$ & $\log \phi > 0$（同一の次数成長） \\
+\midrule
+\textbf{可積分性・可解性} & \textbf{非可積分}（線形化もできない） & \textbf{可解カオス}（超越変換で線形化可能） \\
+\midrule
+\textbf{一般解の陽表示} & 初等関数・楕円関数での表示は\textbf{知られていない} & $\sin(x_n)$ または $\sinh(x_n)$ で\textbf{完全に解ける} \\
+\midrule
+\textbf{Laurent 現象} & 成り立つ & 成り立つ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+両者はいずれも3次元空間上の有理写像 $(x_n, x_{n+1}, x_{n+2}) \mapsto (x_{n+1}, x_{n+2}, x_{n+3})$ であり、1つの保存量をもつため軌道は2次元曲面上に拘束される。プラス型が定める Markov 曲面 $x^2 + y^2 + z^2 = M xyz$ 上の力学系は真にカオス的であり線形化できないのに対し、マイナス型が定める曲面は Heron の公式（余弦定理・正弦定理）の構造をもつため、$\sin$ や $\sinh$ という超越変換で曲面を平坦化し、Fibonacci 型線形漸化式へ帰着させることができる。
+
+\subsection{定数係数への一般化：$x_{n+3} x_n = \alpha x_{n+2}^2 + \beta x_{n+1}^2$}
+
+次節で証明するように、一般の定数係数漸化式 $x_{n+3} x_n = \alpha x_{n+2}^2 + \beta x_{n+1}^2$（$\alpha, \beta \neq 0$）が Laurent 現象を満たすための必要十分条件は $\alpha\beta = \pm 1$ である。実は、任意の $\alpha, \beta \neq 0$ に対して、この漸化式は指数スケーリングにより本質的に $\alpha = 1$ の場合に帰着する。
+
+\begin{theorem}[指数スケーリングによる標準形への帰着]
+$\alpha, \beta$ を非零の複素数とする。数列 $\{x_n\}_{n \ge 0}$ が漸化式
+\[
+  x_{n+3} x_n = \alpha x_{n+2}^2 + \beta x_{n+1}^2
+\]
+を満たすことと、$y_n := \alpha^n x_n$（すなわち $x_n = \alpha^{-n} y_n$）で定まる数列 $\{y_n\}_{n \ge 0}$ が漸化式
+\[
+  y_{n+3} y_n = y_{n+2}^2 + (\alpha\beta) y_{n+1}^2
+\]
+を満たすことは同値である。
+\end{theorem}
+
+\begin{proof}
+$x_n = \alpha^{-n} y_n$ を $x_{n+3} x_n = \alpha x_{n+2}^2 + \beta x_{n+1}^2$ に代入すると、
+\[
+  \alpha^{-(n+3)} y_{n+3} \cdot \alpha^{-n} y_n = \alpha \cdot \alpha^{-2(n+2)} y_{n+2}^2 + \beta \cdot \alpha^{-2(n+1)} y_{n+1}^2,
+\]
+すなわち
+\[
+  \alpha^{-(2n+3)} y_{n+3} y_n = \alpha^{-(2n+3)} y_{n+2}^2 + \beta \alpha^{-(2n+2)} y_{n+1}^2
+\]
+を得る。両辺に $\alpha^{2n+3} \neq 0$ を掛ければ $y_{n+3} y_n = y_{n+2}^2 + (\alpha\beta) y_{n+1}^2$ となる。各ステップは可逆である。
+\end{proof}
+
+\begin{corollary}[Laurent 現象が成り立つ一般の場合 $\alpha\beta = \pm 1$ の解法と保存量]
+定数係数漸化式 $x_{n+3} x_n = \alpha x_{n+2}^2 + \beta x_{n+1}^2$（$\alpha, \beta \neq 0$）において、$\alpha\beta = \pm 1$ が成り立つとする。
+\begin{enumerate}
+  \item \textbf{$\alpha\beta = -1$ のとき：}$y_n = \alpha^n x_n$ は $y_{n+3} y_n = y_{n+2}^2 - y_{n+1}^2$ を満たす。したがって保存量
+    \[
+      K = \frac{P(y_n, y_{n+1}, y_{n+2})}{4 y_n^2 y_{n+1}^2 y_{n+2}^2}
+    \]
+    が一定であり（$\alpha \in \mathbb{R} \smallsetminus \{0\}$ かつ実初期値の場合）、$K$ の符号に応じて一般解は次で完全に与えられる（$\varepsilon_{n+3} = \varepsilon_n \in \{+1, -1\}$）：
+    \begin{itemize}
+      \item $K < 0$ のとき：$x_n = \varepsilon_n \alpha^{-n} \dfrac{1}{\sqrt{-K}} \sin(A \phi^n + B \bar{\phi}^n)$、
+      \item $K > 0$ のとき：$x_n = \varepsilon_n \alpha^{-n} \dfrac{1}{\sqrt{K}} \sinh(A \phi^n + B \bar{\phi}^n)$、
+      \item $K = 0$ のとき：$x_n = \varepsilon_n \alpha^{-n} (A \phi^n + B \bar{\phi}^n)$。
+    \end{itemize}
+  \item \textbf{$\alpha\beta = +1$ のとき：}$y_n = \alpha^n x_n$ は Markov 漸化式 $y_{n+3} y_n = y_{n+2}^2 + y_{n+1}^2$ に帰着する。ゆえに一般解の陽表示は知られていないが、次の保存量 $M$ が存在する：
+    \[
+      M = \frac{y_n^2 + y_{n+1}^2 + y_{n+2}^2}{y_n y_{n+1} y_{n+2}} = \alpha^{-n} \frac{\alpha^{-3} x_n^2 + \alpha^{-1} x_{n+1}^2 + \alpha x_{n+2}^2}{x_n x_{n+1} x_{n+2}} = \text{定数}.
+    \]
+\end{enumerate}
+\end{corollary}
+
+% ==================== Section 7 ====================
+\section{クラスター代数との関係と Laurent 現象の完全な証明}
+
+本節では、Markov 漸化式および本稿のマイナス型漸化式が Fomin と Zelevinsky によって創始された\textbf{クラスター代数 (cluster algebra)} の枠組みにどのように位置づけられるかを解説し、続いて Laurent 現象の必要十分条件とその完全な代数的証明を与える。
+
+\subsection{クラスター代数と Markov 箙}
+
+\begin{definition}[箙の変異とクラスター代数]
+ループ（長さ1の有向閉路）および 2-サイクル（長さ2の有向閉路）をもたない有限有向グラフ $Q$ を\textbf{箙 (quiver)} と呼ぶ。頂点集合を $\{1, \dots, m\}$ とし、頂点 $i$ から $j$ への矢印の本数から $j$ から $i$ への矢印の本数を引いた値を $b_{ij}$ とおくと、歪対称整数行列 $B = (b_{ij})$（\textbf{交換行列 (exchange matrix)}）が定まる。
+
+独立な変数（クラスター変数）の組 $\mathbf{x} = (x_1, \dots, x_m)$ と箙 $Q$ の対 $(\mathbf{x}, Q)$ を\textbf{種 (seed)} という。頂点 $k \in \{1, \dots, m\}$ における\textbf{変異 (mutation)} $\mu_k$ は、次の規則で新しい種 $(\mathbf{x}', Q')$ を与える操作である：
+\begin{enumerate}
+  \item クラスター変数 $x_k$ を、次の\textbf{交換関係 (exchange relation)} で定まる新しい変数 $x_k'$ に置き換え、他の変数 $x_i$（$i \neq k$）は変えない：
+    \[
+      x_k' x_k = \prod_{b_{ik} > 0} x_i^{b_{ik}} + \prod_{b_{ik} < 0} x_i^{-b_{ik}}.
+    \]
+  \item 箙 $Q$ は、(i) 長さ2の有向道 $i \to k \to j$ の各組に対して新たな矢印 $i \to j$ を追加し、(ii) 頂点 $k$ に接続するすべての矢印の向きを反転し、(iii) 新たに生じた 2-サイクルをすべて消去する、という手順で $Q'$ に変換する。
+\end{enumerate}
+初期種から任意の有限回の変異を繰り返して得られるすべてのクラスター変数が生成する有理関数体 $\mathbb{Q}(x_1, \dots, x_m)$ の部分環を\textbf{クラスター代数 (cluster algebra)} と呼ぶ。
+\end{definition}
+
+\begin{example}[Markov 箙と1点穴あきトーラス]
+3頂点 $1, 2, 3$ の間に二重矢印が巡回的に張られた箙 $Q_{\mathrm{M}}$ を \textbf{Markov 箙 (Markov quiver)} と呼ぶ。その交換行列は
+\[
+  B = \begin{pmatrix} 0 & 2 & -2 \\ -2 & 0 & 2 \\ 2 & -2 & 0 \end{pmatrix}
+\]
+である。頂点 $1$ で変異 $\mu_1$ を行うと、交換関係は $x_1' x_1 = x_2^2 + x_3^2$ となる。一方、箙の変異の規則を適用すると、道 $3 \to 1 \to 2$ が $2 \times 2 = 4$ 本存在するため $3 \to 2$ の矢印が $4$ 本追加され、元の $2 \to 3$ の矢印 $2$ 本と打ち消し合って $3 \to 2$ の矢印が $2$ 本残る。さらに頂点 $1$ に接続する矢印を反転すると、結局 $Q_{\mathrm{M}}$ のすべての矢印の向きが反転した箙 $Q_{\mathrm{M}}^{\mathrm{op}}$（$Q_{\mathrm{M}}$ と同型）が得られる。
+
+したがって、初期クラスター $(x_0, x_1, x_2)$ から始めて頂点 $1 \to 2 \to 3 \to 1 \to \dots$ とサイクリックに変異を繰り返すと、まさに Markov 漸化式 $x_{n+3} x_n = x_{n+2}^2 + x_{n+1}^2$ が生成される。
+
+幾何学的には、Fomin--Shapiro--Thurston (2008) により、Markov 箙は\textbf{1点穴あきトーラス (once-punctured torus)} の理想三角形分割に対応するクラスター代数であることが知られている。クラスター変数は双曲計量に関する Penner の $\lambda$-長に対応し、変異は三角形分割における対角線のフリップ（Ptolemy 関係式）に対応する。また、本稿のマイナス型漸化式 $a_{n+3} a_n = a_{n+2}^2 - a_{n+1}^2$ は、Markov 箙に対する係数付きクラスター代数において係数変数（$y$-変数）を符号特殊化したものとして位置づけられる。
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Left quiver Q_M
+  \node[font=\bfseries] at (0, 2.55) {Markov 箙 $Q_{\mathrm{M}}$};
+  \node[circle, draw=accentblue, fill=blue!5, thick, minimum size=22pt, font=\bfseries] (L1) at (0, 1.8) {1};
+  \node[circle, draw=accentblue, fill=blue!5, thick, minimum size=22pt, font=\bfseries] (L2) at (1.5, -0.6) {2};
+  \node[circle, draw=accentblue, fill=blue!5, thick, minimum size=22pt, font=\bfseries] (L3) at (-1.5, -0.6) {3};
+
+  \draw[->, thick, accentblue] (0.28, 1.48) -- (1.30, -0.15);
+  \draw[->, thick, accentblue] (0.12, 1.38) -- (1.14, -0.25);
+  \draw[->, thick, accentblue] (1.05, -0.52) -- (-1.05, -0.52);
+  \draw[->, thick, accentblue] (1.05, -0.68) -- (-1.05, -0.68);
+  \draw[->, thick, accentblue] (-1.30, -0.15) -- (-0.28, 1.48);
+  \draw[->, thick, accentblue] (-1.14, -0.25) -- (-0.12, 1.38);
+
+  % Mutation arrow
+  \draw[->, very thick, mutedgray] (2.3, 0.5) -- (3.8, 0.5);
+  \node[above, font=\bfseries\small, text=mutedgray] at (3.05, 0.58) {変異 $\mu_1$};
+
+  % Right quiver mu_1(Q_M)
+  \node[font=\bfseries] at (6.1, 2.55) {反転した箙 $\mu_1(Q_{\mathrm{M}})$};
+  \node[circle, draw=accentamber, fill=accentamber!15, thick, minimum size=22pt, font=\bfseries] (R1) at (6.1, 1.8) {1};
+  \node[circle, draw=accentblue, fill=blue!5, thick, minimum size=22pt, font=\bfseries] (R2) at (7.6, -0.6) {2};
+  \node[circle, draw=accentblue, fill=blue!5, thick, minimum size=22pt, font=\bfseries] (R3) at (4.6, -0.6) {3};
+
+  \draw[->, thick, accentblue] (7.40, -0.15) -- (6.38, 1.48);
+  \draw[->, thick, accentblue] (7.24, -0.25) -- (6.22, 1.38);
+  \draw[->, thick, accentblue] (5.05, -0.52) -- (7.15, -0.52);
+  \draw[->, thick, accentblue] (5.05, -0.68) -- (7.15, -0.68);
+  \draw[->, thick, accentblue] (5.82, 1.48) -- (4.80, -0.15);
+  \draw[->, thick, accentblue] (5.98, 1.38) -- (4.96, -0.25);
+\end{tikzpicture}
+\caption{Markov 箙 $Q_{\mathrm{M}}$ と頂点 $1$ における変異 $\mu_1$。すべての矢印の向きが反転するだけで箙の同型類が保たれるため、サイクリックな変異が一定の3階漸化式を生成する。}
+\end{figure}
+
+\subsection{Laurent 現象の完全な証明}
+
+次に、定数係数漸化式 $x_{n+3} x_n = \alpha x_{n+2}^2 + \beta x_{n+1}^2$ における \textbf{Laurent 現象 (Laurent phenomenon)} の必要十分条件を求め、一切のギャップなく証明する。
+
+\begin{definition}[Laurent 多項式環]
+可換環 $A$ と不定元 $x_0, x_1, x_2$ に対し、多項式環 $A[x_0, x_1, x_2]$ を単項式全体 $\{x_0^{k_0} x_1^{k_1} x_2^{k_2} \mid k_0, k_1, k_2 \in \mathbb{Z}_{\ge 0}\}$ で局所化した環を $A$ 係数の\textbf{Laurent 多項式環}と呼び、$A[x_0^{\pm 1}, x_1^{\pm 1}, x_2^{\pm 1}]$ で表す。$A$ が一意分解整域 (UFD) であるとき、$A[x_0^{\pm 1}, x_1^{\pm 1}, x_2^{\pm 1}]$ もまた一意分解整域であり、その単元（可逆元）全体は $\{u x_0^{k_0} x_1^{k_1} x_2^{k_2} \mid u \in A^\times,\ k_i \in \mathbb{Z}\}$ である。
+\end{definition}
+
+\begin{theorem}[Laurent 現象の必要十分条件と証明]
+$\alpha, \beta$ を非零の複素数（あるいは可換体 $k$ の非零元）とし、係数環を $A = \mathbb{Z}[\alpha^{\pm 1}, \beta^{\pm 1}]$、Laurent 多項式環を $R = A[x_0^{\pm 1}, x_1^{\pm 1}, x_2^{\pm 1}]$ とする。不定元 $x_0, x_1, x_2$ から漸化式
+\[
+  x_{n+3} = \frac{\alpha x_{n+2}^2 + \beta x_{n+1}^2}{x_n} \qquad (n \ge 0)
+\]
+によって定まる有理関数の列 $\{x_n\}_{n \ge 0} \subset \mathrm{Frac}(R)$ について、次の2条件は同値である。
+\begin{enumerate}
+  \item すべての $n \ge 0$ に対して $x_n \in R$ である（\textbf{Laurent 現象}が成り立つ）。
+  \item $\alpha^2 \beta^2 = 1$、すなわち $\alpha \beta = \pm 1$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+便宜上、$R$ において単項式を法とする議論を行う。定義より
+\[
+  x_3 = \frac{\alpha x_2^2 + \beta x_1^2}{x_0}, \qquad x_4 = \frac{\alpha x_3^2 + \beta x_2^2}{x_1}, \qquad x_5 = \frac{\alpha x_4^2 + \beta x_3^2}{x_2}
+\]
+はいずれも明らかに $R$ の元である。
+
+\textbf{ステップ 1：$x_6 \in R$ の必要十分条件および $x_4, x_5, x_6$ の $\bmod\, x_3$ での計算。}
+$x_6 = \dfrac{\alpha x_5^2 + \beta x_4^2}{x_3}$ を調べるため、$R$ において単項イデアル $(x_3^2)$ を法として（$\bmod\, x_3^2$ で）$x_4, x_5$ を計算する。定義式より、
+\[
+  x_4 = \frac{\beta x_2^2}{x_1} + \frac{\alpha}{x_1} x_3^2 \equiv \frac{\beta x_2^2}{x_1} \pmod{x_3^2}
+\]
+である。これを $x_5$ の定義式に代入すると、$x_4^2 \equiv \dfrac{\beta^2 x_2^4}{x_1^2} \pmod{x_3^2}$ および $\beta x_3^2 \equiv 0 \pmod{x_3^2}$ より、
+\[
+  x_5 = \frac{\alpha x_4^2 + \beta x_3^2}{x_2} \equiv \frac{\alpha \beta^2 x_2^3}{x_1^2} \pmod{x_3^2}
+\]
+を得る。したがって $x_6$ の分子 $\alpha x_5^2 + \beta x_4^2$ は $\bmod\, x_3^2$ で次のように表される：
+\begin{align*}
+  \alpha x_5^2 + \beta x_4^2
+  &\equiv \alpha \left( \frac{\alpha \beta^2 x_2^3}{x_1^2} \right)^2 + \beta \left( \frac{\beta x_2^2}{x_1} \right)^2 \\
+  &= \frac{\beta^2 x_2^4}{x_1^4} \left( \alpha^3 \beta^2 x_2^2 + \beta x_1^2 \right) \pmod{x_3^2}.
+\end{align*}
+ここで $x_3$ の定義式より $\beta x_1^2 = x_0 x_3 - \alpha x_2^2$ であるから、これを括弧内に代入すると、
+\begin{equation}
+  \alpha x_5^2 + \beta x_4^2 \equiv \frac{\beta^2 x_2^4}{x_1^4} \Bigl( \alpha (\alpha^2 \beta^2 - 1) x_2^2 + x_0 x_3 \Bigr) \pmod{x_3^2} \tag{7.1}
+\end{equation}
+が得られる。
+
+まず (1) $\Longrightarrow$ (2) を示す。$x_6 \in R$ ならば $\alpha x_5^2 + \beta x_4^2 \equiv 0 \pmod{x_3}$ であるから、式 (7.1) より
+\[
+  \frac{\alpha \beta^2 x_2^6}{x_1^4} (\alpha^2 \beta^2 - 1) \equiv 0 \pmod{x_3}
+\]
+でなければならない。$\dfrac{\alpha \beta^2 x_2^6}{x_1^4}$ は $R$ の単元であるから、$x_3 = \dfrac{\alpha x_2^2 + \beta x_1^2}{x_0}$ が定数 $\alpha^2 \beta^2 - 1$ を割り切る必要がある。$x_3$ は $x_1, x_2$ に非自明に依存するため、これが成り立つのは $\alpha^2 \beta^2 - 1 = 0$ のときに限られる。
+
+次に (2) $\Longrightarrow$ (1) を示す。以下 $\alpha^2 \beta^2 = 1$（すなわち $\alpha \beta = \pm 1$）と仮定する。このとき、$\beta = \pm \alpha^{-1}$ なので係数環は $A = \mathbb{Z}[\alpha^{\pm 1}]$ とみなせ、$A$ は一意分解整域 (UFD) であるため、$R = A[x_0^{\pm 1}, x_1^{\pm 1}, x_2^{\pm 1}]$ もまた UFD である。
+
+$\alpha^2 \beta^2 - 1 = 0$ を式 (7.1) に代入すると、
+\[
+  \alpha x_5^2 + \beta x_4^2 \equiv \frac{\beta^2 x_2^4 x_0}{x_1^4} x_3 \pmod{x_3^2}
+\]
+となる。よって、分子 $\alpha x_5^2 + \beta x_4^2$ は $R$ において $x_3$ で割り切れ、$x_6 \in R$ が成り立つ。さらに両辺を $x_3$ で割ることにより、次の3つの合同式が同時に得られる：
+\begin{equation}
+  x_4 \equiv \frac{\beta x_2^2}{x_1} \pmod{x_3}, \qquad x_5 \equiv \frac{\alpha \beta^2 x_2^3}{x_1^2} \pmod{x_3}, \qquad x_6 \equiv \frac{\beta^2 x_2^4 x_0}{x_1^4} \pmod{x_3}. \tag{7.2}
+\end{equation}
+式 (7.2) の右辺はいずれも $R$ の単元（$R^\times$ の元）である。したがって、$x_3$ の任意の既約因子 $p \in R$ に対して $x_4, x_5, x_6$ はいずれも $p$ で割り切れない（すなわち、$x_3$ は $x_4, x_5, x_6$ のそれぞれと $R$ において互いに素である）。
+
+\textbf{ステップ 2：一般の $n \ge 0$ に対する帰納法。}
+すべての $n \ge 0$ に対し、「任意の3つの不定元 $(u_0, u_1, u_2)$ を初期値とする $n$ 番目の項 $F_n(u_0, u_1, u_2)$ は $A[u_0^{\pm 1}, u_1^{\pm 1}, u_2^{\pm 1}]$ に属する」という命題を $n$ に関する強い帰納法で証明する。
+
+$0 \le n \le 6$ については、ステップ 1 によりすでに証明されている。そこで $n \ge 7$ とし、$0 \le k < n$ に対して主張が成り立つと仮定する。漸化式の時間並進不変性より、$x_n = F_n(x_0, x_1, x_2)$ は次のように2通りに表すことができる：
+\[
+  x_n = F_{n-1}(x_1, x_2, x_3) = F_{n-4}(x_4, x_5, x_6).
+\]
+ここで $n \ge 7$ より $0 \le n - 4 < n - 1 < n$ であるから、帰納法の仮定を $F_{n-1}$ および $F_{n-4}$ の双方に適用できる。
+
+まず $F_{n-1}(x_1, x_2, x_3) \in A[x_1^{\pm 1}, x_2^{\pm 1}, x_3^{\pm 1}]$ である。$x_1, x_2 \in R^\times$ かつ $x_3 \in R$ なので、ある $P \in R$ および非負整数 $r \ge 0$ を用いて
+\[
+  x_n = \frac{P}{x_3^r}
+\]
+と表せる。一方、$F_{n-4}(x_4, x_5, x_6) \in A[x_4^{\pm 1}, x_5^{\pm 1}, x_6^{\pm 1}]$ であり、$x_4, x_5, x_6 \in R$ なので、ある $Q \in R$ および非負整数 $s_4, s_5, s_6 \ge 0$ を用いて
+\[
+  x_n = \frac{Q}{x_4^{s_4} x_5^{s_5} x_6^{s_6}}
+\]
+と表せる。この2つの表示を等置して分母を払うと、$R$ における等式
+\[
+  P \cdot x_4^{s_4} x_5^{s_5} x_6^{s_6} = Q \cdot x_3^r
+\]
+を得る。ステップ 1 で示した通り、$x_3$ のいかなる既約因子も $x_4, x_5, x_6$ を割り切らない。したがって UFD である $R$ において $x_3^r$ と $x_4^{s_4} x_5^{s_5} x_6^{s_6}$ は互いに素であり、$x_3^r$ は $P$ を割り切る。ゆえに
+\[
+  x_n = \frac{P}{x_3^r} \in R
+\]
+となり、帰納法が完了する。
+\end{proof}
+
+\begin{remark}[$x_3$ の既約性に関する補足]
+$\alpha \beta = +1$（Markov 型）のとき $x_3 = (\alpha x_2^2 + \alpha^{-1} x_1^2)/x_0$ は $R = \mathbb{Z}[\alpha^{\pm 1}][x_0^{\pm 1}, x_1^{\pm 1}, x_2^{\pm 1}]$ において既約元であるが、$\alpha \beta = -1$（マイナス型）のとき $x_3 = \alpha^{-1} x_0^{-1} (\alpha x_2 - x_1)(\alpha x_2 + x_1)$ は2つの既約因子に分解する。上の証明では $x_3$ の既約性を一切仮定せず、合同式 (7.2) によって「$x_3$ の任意の既約因子が $x_4, x_5, x_6$ を割り切らない」ことを直接示したため、$\alpha\beta = +1$ と $\alpha\beta = -1$ の両方のケースに対して同時に完全に成立する。
+\end{remark}
+
+\begin{example}[マイナス型漸化式における $a_3, a_4, a_5, a_6$ の具体的な Laurent 多項式表示]
+$\alpha = 1,\ \beta = -1$（すなわち $a_{n+3} = (a_{n+2}^2 - a_{n+1}^2)/a_n$）の場合に、初期値 $(a_0, a_1, a_2)$ を不定元として $a_3$ から $a_6$ までを明示的に計算すると次のようになる：
+\begin{align*}
+  a_3 &= \frac{a_2^2 - a_1^2}{a_0}, \\
+  a_4 &= \frac{a_3^2 - a_2^2}{a_1} = \frac{a_2^4 - 2a_1^2 a_2^2 + a_1^4 - a_0^2 a_2^2}{a_0^2 a_1}, \\
+  a_5 &= \frac{a_4^2 - a_3^2}{a_2} = \frac{(a_2^4 - 2a_1^2 a_2^2 + a_1^4 - a_0^2 a_2^2)^2 - a_0^2 a_1^2 (a_2^2 - a_1^2)^2}{a_0^4 a_1^2 a_2}.
+\end{align*}
+$a_6 = (a_5^2 - a_4^2)/a_3$ を計算すると、分子 $a_5^2 - a_4^2$ は次数 $16$ の多項式を分母 $a_0^8 a_1^4 a_2^2$ で割った形になるが、定理 7.4 の通り分子は $a_2^2 - a_1^2$ で完全に割り切れ、分母は単項式 $a_0^7 a_1^4 a_2^2$ のみとなる（分子は次数 $14$ の整数係数多項式）。
+
+特に、$a_0 = a_1 = 1,\ a_2 = t$ と特殊化すると、
+\begin{align*}
+  a_3 &= t^2 - 1, \\
+  a_4 &= t^4 - 3t^2 + 1, \\
+  a_5 &= \frac{(t^4 - 3t^2 + 1)^2 - (t^2 - 1)^2}{t} = t^7 - 6t^5 + 10t^3 - 4t, \\
+  a_6 &= \frac{a_5^2 - a_4^2}{t^2 - 1} = t^{12} - 11t^{10} + 45t^8 - 84t^6 + 70t^4 - 21t^2 + 1
+\end{align*}
+となり、確かに $a_3 = t^2 - 1$ がきれいに約分される。さらに $t = 3$ を代入すると $a_3 = 8,\ a_4 = 55,\ a_5 = 987,\ a_6 = 121393$ となり、例 3.4 の整数列 $F_{2F_{n+1}}$ を再現する。
+\end{example}
+
+% ==================== References ====================
+\begin{thebibliography}{9}
+  \bibitem{BV99}
+  M. P. Bellon and C.-M. Viallet,
+  \textit{Algebraic entropy},
+  Communications in Mathematical Physics \textbf{204} (1999), 425--437.
+  \url{https://doi.org/10.1007/s002200050652} (\url{https://arxiv.org/abs/chao-dyn/9805006})
+
+  \bibitem{FZ02a}
+  S. Fomin and A. Zelevinsky,
+  \textit{The Laurent phenomenon},
+  Advances in Applied Mathematics \textbf{28} (2002), 119--144.
+  \url{https://doi.org/10.1006/aama.2001.0770} (\url{https://arxiv.org/abs/math/0104241})
+
+  \bibitem{FZ02b}
+  S. Fomin and A. Zelevinsky,
+  \textit{Cluster algebras I: Foundations},
+  Journal of the American Mathematical Society \textbf{15} (2002), 497--529.
+  \url{https://doi.org/10.1090/S0894-0347-01-00385-X} (\url{https://arxiv.org/abs/math/0104151})
+
+  \bibitem{GRV05}
+  B. Grammaticos, A. Ramani, and C.-M. Viallet,
+  \textit{Solvable chaos},
+  Physics Letters A \textbf{336} (2005), 152--158.
+  \url{https://doi.org/10.1016/j.physleta.2004.12.060}
+
+  \bibitem{Hone07}
+  A. N. W. Hone,
+  \textit{Laurent polynomials and superintegrable maps},
+  SIGMA \textbf{3} (2007), 022, 18 pages.
+  \url{https://doi.org/10.3842/SIGMA.2007.022} (\url{https://arxiv.org/abs/nlin/0701049})
+
+  \bibitem{FST08}
+  S. Fomin, M. Shapiro, and D. Thurston,
+  \textit{Cluster algebras and triangulated surfaces. Part I: Cluster complexes},
+  Acta Mathematica \textbf{201} (2008), 83--146.
+  \url{https://doi.org/10.1007/s11511-008-0030-7} (\url{https://arxiv.org/abs/math/0608367})
+\end{thebibliography}
+
+\end{document}
